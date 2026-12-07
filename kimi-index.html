@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIMEVERSE — Your Universe of Anime.</title>
+<meta name="description" content="ANIMEVERSE - Stream and discover anime. Your Universe of Anime.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --bg:#090B10; --bg2:#10141D; --card:#151B27; --elevated:#1B2230;
+  --accent:#7C5CFC; --accent2:#00C8B8;
+  --text:#F5F5F7; --muted:#9CA3AF;
+  --border:rgba(255,255,255,0.08);
+  --footer-bg:#080A0F;
+  --radius:14px; --radius-sm:10px;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --font-head:'Outfit',sans-serif; --font-body:'Inter',sans-serif;
+}
+body.light{
+  --bg:#F4F5F8; --bg2:#FFFFFF; --card:#FFFFFF; --elevated:#EEF0F5;
+  --text:#131722; --muted:#5B6472; --border:rgba(0,0,0,.1);
+  --footer-bg:#E9EBF1; --shadow:0 10px 30px rgba(0,0,0,.12);
+}
+body.accent-teal{--accent:#00C8B8;--accent2:#7C5CFC;}
+body.accent-pink{--accent:#EC4899;--accent2:#8B5CF6;}
+body.accent-green{--accent:#22C55E;--accent2:#3B82F6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.6;overflow-x:hidden;}
+body.no-scroll{overflow:hidden;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,select,textarea{font-family:inherit;color:var(--text);}
+img{display:block;max-width:100%;}
+::-webkit-scrollbar{width:9px;height:9px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:#2A3244;border-radius:8px;}
+::-webkit-scrollbar-thumb:hover{background:var(--accent);}
+::selection{background:var(--accent);color:#fff;}
+.container{max-width:1440px;margin:0 auto;padding:0 28px;}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.2;}
+.hidden{display:none !important;}
+
+/* ============ LOADING SCREEN ============ */
+#loader{position:fixed;inset:0;z-index:5000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s ease;}
+#loader.done{opacity:0;pointer-events:none;}
+.loader-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;font-size:42px;color:#fff;box-shadow:0 0 60px rgba(124,92,252,.45);animation:pulse 1.6s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.loader-title{font-family:var(--font-head);font-weight:800;font-size:26px;letter-spacing:3px;}
+.loader-tag{color:var(--muted);font-size:14px;}
+.loader-bar{width:180px;height:3px;border-radius:3px;background:var(--elevated);overflow:hidden;}
+.loader-bar span{display:block;height:100%;width:40%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));animation:slide 1.1s ease-in-out infinite;}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
+
+/* ============ HEADER ============ */
+.main-header{position:sticky;top:0;z-index:1000;width:100%;background:rgba(9,11,16,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+body.light .main-header{background:rgba(244,245,248,.92);}
+.header-inner{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:76px;padding:0 28px;}
+.header-left{justify-self:start;display:flex;align-items:center;}
+.header-brand{justify-self:center;display:flex;align-items:center;gap:12px;}
+.header-right{justify-self:end;display:flex;align-items:center;gap:14px;}
+.brand-logo{width:44px;height:44px;border-radius:12px;object-fit:cover;background:linear-gradient(135deg,var(--accent),var(--accent2));flex-shrink:0;}
+.brand-fallback{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;font-size:22px;color:#fff;flex-shrink:0;}
+.brand-name{font-family:var(--font-head);font-weight:800;font-size:22px;letter-spacing:1.5px;background:linear-gradient(90deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;}
+.icon-btn{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--elevated);border:1px solid var(--border);color:var(--text);font-size:17px;transition:all .25s ease;position:relative;}
+.icon-btn:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px);}
+.icon-btn img{width:100%;height:100%;border-radius:11px;object-fit:cover;}
+.hamburger{width:46px;height:46px;}
+.hamburger .bars{display:flex;flex-direction:column;gap:5px;width:20px;}
+.hamburger .bars span{display:block;height:2px;width:100%;background:currentColor;border-radius:2px;transition:all .3s cubic-bezier(.4,0,.2,1);}
+.hamburger.active .bars span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.active .bars span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.active .bars span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* Search overlay */
+#searchOverlay{position:fixed;top:0;left:0;right:0;z-index:1500;background:rgba(9,11,16,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:110px 20px 40px;opacity:0;pointer-events:none;transition:opacity .3s ease;overflow-y:auto;max-height:100vh;}
+#searchOverlay.open{opacity:1;pointer-events:auto;}
+.search-box{max-width:760px;margin:0 auto;position:relative;transform:translateY(-16px);transition:transform .35s ease;}
+#searchOverlay.open .search-box{transform:translateY(0);}
+.search-input-wrap{display:flex;align-items:center;gap:14px;background:var(--elevated);border:1px solid var(--border);border-radius:16px;padding:6px 8px 6px 22px;box-shadow:var(--shadow);}
+.search-input-wrap i{color:var(--muted);font-size:18px;}
+#globalSearch{flex:1;background:none;border:none;outline:none;font-size:18px;padding:14px 0;color:var(--text);}
+#globalSearch::placeholder{color:var(--muted);}
+.search-close{width:42px;height:42px;border-radius:12px;background:var(--card);color:var(--muted);font-size:15px;transition:.2s;}
+.search-close:hover{color:#fff;background:#E11D48;}
+.search-hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px;}
+.search-suggest{max-width:760px;margin:22px auto 0;display:flex;flex-direction:column;gap:8px;}
+.suggest-item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.2s;}
+.suggest-item:hover,.suggest-item.active{background:var(--elevated);border-color:var(--accent);transform:translateX(4px);}
+.suggest-item img{width:42px;height:58px;object-fit:cover;border-radius:8px;flex-shrink:0;background:var(--elevated);}
+.suggest-item .s-title{font-weight:600;font-size:14px;}
+.suggest-item .s-meta{font-size:12px;color:var(--muted);}
+.recent-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px;}
+.chip{background:var(--elevated);border:1px solid var(--border);border-radius:999px;padding:7px 16px;font-size:13px;color:var(--muted);cursor:pointer;transition:.2s;}
+.chip:hover{color:var(--text);border-color:var(--accent);}
+
+/* Nav drawer */
+#drawerOverlay{position:fixed;inset:0;z-index:1400;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;}
+#drawerOverlay.open{opacity:1;pointer-events:auto;}
+#drawer{position:fixed;top:0;left:0;bottom:0;z-index:1450;width:300px;max-width:85vw;background:var(--bg2);border-right:1px solid var(--border);transform:translateX(-105%);transition:transform .38s cubic-bezier(.32,.72,.35,1);display:flex;flex-direction:column;overflow-y:auto;}
+#drawer.open{transform:translateX(0);}
+.drawer-head{display:flex;align-items:center;gap:12px;padding:22px 22px 18px;border-bottom:1px solid var(--border);}
+.drawer-head .brand-fallback{width:38px;height:38px;font-size:18px;border-radius:10px;}
+.drawer-head span{font-family:var(--font-head);font-weight:800;letter-spacing:1px;font-size:17px;}
+.drawer-nav{padding:14px 12px;flex:1;}
+.drawer-section{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);padding:14px 14px 6px;}
+.drawer-link{display:flex;align-items:center;gap:13px;padding:11px 14px;border-radius:11px;color:var(--muted);font-size:14.5px;font-weight:500;transition:.2s;width:100%;text-align:left;}
+.drawer-link i{width:20px;text-align:center;font-size:15px;}
+.drawer-link:hover{background:var(--elevated);color:var(--text);}
+.drawer-link.active{background:linear-gradient(90deg,rgba(124,92,252,.18),transparent);color:var(--accent);}
+
+/* Profile dropdown */
+#profileMenu{position:absolute;top:calc(100% + 12px);right:0;width:280px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(-8px) scale(.98);transition:all .22s ease;z-index:1600;overflow:hidden;}
+#profileMenu.open{opacity:1;pointer-events:auto;transform:translateY(0) scale(1);}
+.pm-head{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(124,92,252,.14),transparent);}
+.pm-avatar{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:20px;color:#fff;overflow:hidden;flex-shrink:0;}
+.pm-avatar img{width:100%;height:100%;object-fit:cover;}
+.pm-name{font-weight:700;font-size:15px;}
+.pm-sub{font-size:12px;color:var(--muted);}
+.pm-link{display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;font-size:14px;color:var(--muted);transition:.15s;text-align:left;}
+.pm-link i{width:18px;text-align:center;}
+.pm-link:hover{background:var(--elevated);color:var(--text);}
+.pm-sep{height:1px;background:var(--border);margin:4px 0;}
+.pm-danger:hover{color:#F87171;}
+
+/* ============ MAIN LAYOUT ============ */
+#app{min-height:calc(100vh - 300px);}
+.page{padding:34px 0 70px;animation:pageIn .4s ease;}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap;}
+.page-title{font-size:clamp(24px,3.2vw,34px);font-weight:800;}
+.page-title i{color:var(--accent);margin-right:12px;}
+.view-all{font-size:13.5px;color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:.2s;white-space:nowrap;}
+.view-all:hover{gap:10px;color:var(--accent2);}
+
+/* Hero */
+.hero{position:relative;height:clamp(420px,58vh,620px);overflow:hidden;border-radius:0 0 28px 28px;margin-bottom:34px;}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 25%;transition:opacity .8s ease;}
+.hero-bg.next{opacity:0;}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,11,16,.96) 0%,rgba(9,11,16,.78) 42%,rgba(9,11,16,.25) 100%),linear-gradient(0deg,var(--bg) 2%,transparent 45%);}
+.hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 46px;}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent2);margin-bottom:12px;}
+.hero-kicker::before{content:"";width:26px;height:2px;background:var(--accent2);border-radius:2px;}
+.hero-title{font-size:clamp(30px,4.6vw,58px);font-weight:900;max-width:720px;text-shadow:0 4px 30px rgba(0,0,0,.6);}
+.hero-alt{font-size:15px;color:var(--muted);margin-top:6px;font-weight:500;}
+.hero-desc{max-width:640px;color:#C9CFDB;margin:14px 0 18px;font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600;}
+.meta-pill.score{color:#FBBF24;border-color:rgba(251,191,36,.35);}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 26px;border-radius:13px;font-weight:700;font-size:14.5px;transition:all .25s ease;border:1px solid transparent;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#6246e0);color:#fff;box-shadow:0 8px 24px rgba(124,92,252,.35);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(124,92,252,.5);}
+.btn-ghost{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border-color:rgba(255,255,255,.16);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-3px);}
+.btn-outline{background:transparent;border-color:var(--border);color:var(--text);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+.btn-danger{background:rgba(239,68,68,.12);color:#F87171;border-color:rgba(239,68,68,.3);}
+.btn-danger:hover{background:rgba(239,68,68,.22);}
+.btn-sm{padding:9px 16px;font-size:13px;border-radius:10px;}
+.btn i{font-size:14px;}
+.hero-dots{position:absolute;right:34px;bottom:38px;z-index:3;display:flex;gap:8px;}
+.hero-dot{width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.3);cursor:pointer;transition:.3s;border:none;padding:0;}
+.hero-dot.active{width:26px;background:var(--accent);}
+
+/* Sections */
+.section{margin-bottom:44px;}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.section-title{font-size:21px;font-weight:800;display:flex;align-items:center;gap:12px;}
+.section-title i{color:var(--accent);font-size:17px;}
+.hscroll{position:relative;}
+.hscroll-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none;}
+.hscroll-track::-webkit-scrollbar{display:none;}
+.hscroll-track>*{scroll-snap-align:start;flex-shrink:0;}
+.hs-arrow{position:absolute;top:38%;z-index:5;width:40px;height:40px;border-radius:50%;background:rgba(16,20,29,.9);border:1px solid var(--border);color:var(--text);font-size:13px;display:flex;align-items:center;justify-content:center;transition:.2s;backdrop-filter:blur(8px);}
+.hs-arrow:hover{background:var(--accent);border-color:var(--accent);}
+.hs-arrow.prev{left:-6px;}
+.hs-arrow.next{right:-6px;}
+
+/* Cards */
+.acard{width:178px;cursor:pointer;transition:transform .3s ease;}
+.acard:hover{transform:translateY(-7px);}
+.acard-poster{position:relative;width:178px;height:252px;border-radius:14px;overflow:hidden;background:var(--elevated);box-shadow:0 6px 20px rgba(0,0,0,.35);}
+.acard-poster img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease;}
+.acard:hover .acard-poster img{transform:scale(1.09);}
+.acard-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,11,16,.75),transparent 45%);opacity:0;transition:.3s;}
+.acard:hover .acard-poster::after{opacity:1;}
+.acard-badges{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:5px;z-index:2;}
+.badge{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:7px;letter-spacing:.5px;width:fit-content;}
+.badge.score{background:rgba(9,11,16,.85);color:#FBBF24;backdrop-filter:blur(6px);}
+.badge.format{background:rgba(124,92,252,.92);color:#fff;}
+.badge.status{background:rgba(0,200,184,.92);color:#04211e;}
+.badge.sub-dub{position:absolute;bottom:8px;right:8px;background:rgba(9,11,16,.85);color:var(--accent2);backdrop-filter:blur(6px);z-index:2;}
+.badge.ep{position:absolute;bottom:8px;left:8px;background:rgba(9,11,16,.85);color:#E5E7EB;backdrop-filter:blur(6px);z-index:2;}
+.badge.watched{background:rgba(34,197,94,.9);color:#052e12;position:absolute;top:8px;right:8px;z-index:2;}
+.acard-quick{position:absolute;inset:auto 0 0 0;z-index:3;display:flex;justify-content:center;gap:8px;padding:14px 0 12px;opacity:0;transform:translateY(8px);transition:.28s;}
+.acard:hover .acard-quick{opacity:1;transform:none;}
+.quick-btn{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px;transition:.2s;display:flex;align-items:center;justify-content:center;}
+.quick-btn:hover{background:var(--accent);border-color:var(--accent);transform:scale(1.12);}
+.acard-info{padding:10px 2px 0;}
+.acard-title{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.acard-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+
+/* Grid */
+.anime-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:20px 16px;}
+.anime-grid .acard{width:auto;}
+.anime-grid .acard-poster{width:100%;height:auto;aspect-ratio:2/2.85;}
+.anime-grid .acard-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+
+/* Skeletons */
+.skel{position:relative;overflow:hidden;background:var(--card);border-radius:14px;}
+.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);animation:shimmer 1.4s infinite;}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.skel-card{width:178px;flex-shrink:0;}
+.skel-poster{height:252px;}
+.skel-line{height:13px;border-radius:7px;margin-top:10px;}
+.anime-grid .skel-card{width:auto;}
+.anime-grid .skel-poster{height:auto;aspect-ratio:2/2.85;}
+.hero-skel{height:clamp(420px,58vh,620px);border-radius:0 0 28px 28px;margin-bottom:34px;}
+
+/* Empty states */
+.empty-state{text-align:center;padding:70px 20px;background:var(--bg2);border:1px dashed var(--border);border-radius:20px;}
+.empty-state i{font-size:44px;color:var(--accent);opacity:.8;margin-bottom:16px;}
+.empty-state h3{font-size:19px;margin-bottom:8px;}
+.empty-state p{color:var(--muted);font-size:14px;max-width:420px;margin:0 auto 20px;}
+
+/* Filters */
+.filter-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:26px;}
+.filter-field label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:6px;font-weight:600;}
+.filter-field select,.filter-field input{width:100%;background:var(--elevated);border:1px solid var(--border);border-radius:11px;padding:10px 12px;font-size:14px;outline:none;transition:.2s;color:var(--text);}
+.filter-field select:focus,.filter-field input:focus{border-color:var(--accent);}
+.load-more-wrap{text-align:center;margin-top:30px;}
+.pagination{display:flex;gap:8px;justify-content:center;margin-top:30px;flex-wrap:wrap;}
+.page-btn{min-width:40px;height:40px;border-radius:11px;background:var(--elevated);border:1px solid var(--border);color:var(--muted);font-weight:600;font-size:14px;transition:.2s;padding:0 12px;}
+.page-btn:hover{color:var(--text);border-color:var(--accent);}
+.page-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* Details page */
+.details-hero{position:relative;min-height:400px;border-radius:0 0 28px 28px;overflow:hidden;}
+.details-banner{position:absolute;inset:0;background-size:cover;background-position:center 20%;filter:brightness(.55) saturate(1.1);}
+.details-shade{position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(9,11,16,.55) 60%,rgba(9,11,16,.35));}
+.details-top{position:relative;z-index:2;display:flex;gap:30px;padding:150px 28px 40px;max-width:1440px;margin:0 auto;flex-wrap:wrap;}
+.details-cover{width:230px;flex-shrink:0;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.55);border:1px solid var(--border);align-self:flex-start;}
+.details-cover img{width:100%;aspect-ratio:2/3;object-fit:cover;}
+.details-main{flex:1;min-width:280px;}
+.details-title{font-size:clamp(26px,3.6vw,44px);font-weight:900;}
+.details-alt{color:var(--muted);margin-top:6px;font-weight:500;}
+.details-stats{display:flex;flex-wrap:wrap;gap:22px;margin:22px 0;flex-wrap:wrap;}
+.stat{display:flex;flex-direction:column;}
+.stat b{font-family:var(--font-head);font-size:20px;font-weight:800;}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.stat.gold b{color:#FBBF24;}
+.genre-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.genre-tag{background:var(--elevated);border:1px solid var(--border);border-radius:999px;padding:6px 15px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:.2s;}
+.genre-tag:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px);}
+.details-actions{display:flex;flex-wrap:wrap;gap:10px;}
+.details-body{max-width:1440px;margin:0 auto;padding:30px 28px 60px;display:grid;grid-template-columns:1fr 340px;gap:34px;align-items:start;}
+@media(max-width:1000px){.details-body{grid-template-columns:1fr;}}
+.info-panel{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:22px;}
+.info-panel h3{font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:9px;}
+.info-panel h3 i{color:var(--accent);}
+.info-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+.info-row:last-child{border-bottom:none;}
+.info-row span{color:var(--muted);}
+.info-row b{font-weight:600;text-align:right;}
+.desc-text{color:#C9CFDB;font-size:15px;line-height:1.75;}
+.char-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin;}
+.char-card{width:120px;flex-shrink:0;text-align:center;}
+.char-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--elevated);}
+.char-card .c-name{font-size:12px;font-weight:600;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.char-card .c-role{font-size:11px;color:var(--muted);}
+
+/* Episodes */
+.ep-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px;}
+.ep-tools input{background:var(--elevated);border:1px solid var(--border);border-radius:11px;padding:10px 14px;font-size:14px;outline:none;color:var(--text);min-width:220px;}
+.ep-tools input:focus{border-color:var(--accent);}
+.ep-count{font-size:13px;color:var(--muted);margin-left:auto;}
+.ep-list{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow-y:auto;padding-right:6px;}
+.ep-item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:11px 16px;cursor:pointer;transition:.2s;}
+.ep-item:hover{border-color:var(--accent);background:var(--elevated);transform:translateX(4px);}
+.ep-item.current{border-color:var(--accent);background:linear-gradient(90deg,rgba(124,92,252,.14),var(--card));}
+.ep-num{width:38px;height:38px;border-radius:11px;background:var(--elevated);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:14px;flex-shrink:0;}
+.ep-item.current .ep-num{background:var(--accent);color:#fff;}
+.ep-info{flex:1;min-width:0;}
+.ep-title{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ep-meta{font-size:11.5px;color:var(--muted);}
+.ep-check{width:22px;height:22px;border-radius:7px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;color:transparent;transition:.2s;flex-shrink:0;background:none;}
+.ep-check.done{background:#22C55E;border-color:#22C55E;color:#fff;}
+.ep-item:hover .ep-check:not(.done){border-color:var(--accent2);}
+@media(max-width:768px){.ep-list{max-height:none;}}
+
+/* Player */
+.player-wrap{background:#000;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid var(--border);}
+.player-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;}
+.player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+.player-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000;z-index:4;transition:opacity .4s;}
+.player-loading .spin{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--accent);animation:rot 1s linear infinite;}
+@keyframes rot{to{transform:rotate(360deg)}}
+.player-loading p{color:#9CA3AF;font-size:13.5px;}
+.player-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;background:var(--bg2);border-top:1px solid var(--border);}
+.pbar-btn{display:inline-flex;align-items:center;gap:8px;background:var(--elevated);border:1px solid var(--border);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600;color:var(--text);transition:.2s;}
+.pbar-btn:hover{border-color:var(--accent);color:var(--accent);}
+.pbar-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.seg{display:flex;background:var(--elevated);border:1px solid var(--border);border-radius:11px;padding:3px;gap:3px;}
+.seg button{padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700;color:var(--muted);transition:.2s;}
+.seg button.active{background:var(--accent);color:#fff;}
+.player-meta{padding:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.player-meta h2{font-size:19px;}
+.player-meta .pm-sub2{color:var(--muted);font-size:13px;margin-top:3px;}
+.server-note{font-size:12px;color:var(--muted);background:var(--elevated);border:1px solid var(--border);border-radius:11px;padding:10px 14px;margin-top:14px;display:flex;gap:9px;align-items:flex-start;}
+.server-note i{color:#FBBF24;margin-top:2px;}
+body.theater .player-frame{position:fixed;inset:0;z-index:3000;aspect-ratio:auto;border-radius:0;}
+body.theater .player-frame iframe{position:fixed;}
+body.theater .player-wrap{border-radius:0;}
+
+/* Genre cards */
+.genre-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;}
+.genre-card{position:relative;height:104px;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--card);border:1px solid var(--border);display:flex;align-items:flex-end;padding:16px;transition:.25s;}
+.genre-card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--gc1,#7C5CFC),var(--gc2,#00C8B8));opacity:.16;transition:.25s;}
+.genre-card:hover{transform:translateY(-4px);border-color:var(--accent);}
+.genre-card:hover::before{opacity:.32;}
+.genre-card i{position:absolute;top:14px;right:16px;font-size:22px;color:var(--accent);opacity:.85;}
+.genre-card b{position:relative;font-family:var(--font-head);font-size:16.5px;font-weight:700;}
+
+/* Profile / settings */
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:26px;margin-bottom:22px;}
+.panel h3{font-size:17px;margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.panel h3 i{color:var(--accent);}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+.form-field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;}
+.form-field input,.form-field textarea,.form-field select{width:100%;background:var(--elevated);border:1px solid var(--border);border-radius:11px;padding:11px 14px;font-size:14px;outline:none;transition:.2s;color:var(--text);}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--accent);}
+.form-field textarea{resize:vertical;min-height:80px;}
+.avatar-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+.avatar-opt{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:20px;color:#fff;cursor:pointer;border:2px solid transparent;transition:.2s;}
+.avatar-opt:hover{transform:scale(1.08);}
+.avatar-opt.sel{border-color:#fff;box-shadow:0 0 0 3px var(--accent);}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;}
+.stat-card{background:var(--elevated);border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center;}
+.stat-card i{font-size:20px;color:var(--accent);margin-bottom:8px;}
+.stat-card b{display:block;font-family:var(--font-head);font-size:24px;font-weight:800;}
+.stat-card span{font-size:12px;color:var(--muted);}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--border);}
+.set-row:last-child{border-bottom:none;}
+.set-row .sr-label{font-weight:600;font-size:14.5px;}
+.set-row .sr-desc{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.switch{position:relative;width:46px;height:26px;flex-shrink:0;}
+.switch input{opacity:0;width:0;height:0;}
+.switch .track{position:absolute;inset:0;background:var(--elevated);border:1px solid var(--border);border-radius:99px;cursor:pointer;transition:.25s;}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:.25s;}
+.switch input:checked+.track{background:var(--accent);border-color:var(--accent);}
+.switch input:checked+.track::after{transform:translateX(20px);background:#fff;}
+.status-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+.status-tab{padding:9px 18px;border-radius:999px;background:var(--elevated);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--muted);transition:.2s;}
+.status-tab:hover{color:var(--text);}
+.status-tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.hist-item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px;margin-bottom:10px;transition:.2s;}
+.hist-item:hover{border-color:var(--accent);}
+.hist-item img{width:56px;height:76px;object-fit:cover;border-radius:10px;flex-shrink:0;background:var(--elevated);}
+.hist-info{flex:1;min-width:0;}
+.hist-info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hist-info span{font-size:12px;color:var(--muted);}
+.lib-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.lib-tools select{background:var(--elevated);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:13px;color:var(--text);outline:none;}
+
+/* Modals */
+.modal-overlay{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s;}
+.modal-overlay.open{opacity:1;pointer-events:auto;}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;padding:28px;transform:translateY(16px) scale(.97);transition:transform .28s ease;}
+.modal-overlay.open .modal{transform:none;}
+.modal h3{font-size:19px;margin-bottom:6px;}
+.modal .m-sub{color:var(--muted);font-size:13.5px;margin-bottom:20px;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap;}
+
+/* Toast */
+#toasts{position:fixed;bottom:24px;right:24px;z-index:4000;display:flex;flex-direction:column;gap:10px;}
+.toast{background:var(--elevated);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:13px 18px;font-size:13.5px;font-weight:500;box-shadow:var(--shadow);animation:toastIn .3s ease;max-width:340px;}
+.toast.err{border-left-color:#EF4444;}
+.toast.ok{border-left-color:#22C55E;}
+@keyframes toastIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.toast.out{opacity:0;transform:translateX(30px);transition:.3s;}
+
+/* Ad placeholders */
+.ad-slot{margin:26px auto;max-width:1440px;padding:0 28px;}
+.ad-box{border:1.5px dashed var(--border);border-radius:16px;background:var(--bg2);min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);}
+.ad-box i{font-size:18px;color:var(--accent);opacity:.6;}
+.ad-box span{font-size:11px;text-transform:uppercase;letter-spacing:2px;}
+.ad-box small{font-size:11px;}
+
+/* Footer */
+.main-footer{background:var(--footer-bg);border-top:1px solid rgba(255,255,255,.08);margin-top:50px;}
+.footer-inner{max-width:1440px;margin:0 auto;padding:44px 28px 30px;}
+.footer-brand{display:flex;align-items:center;gap:13px;margin-bottom:18px;}
+.footer-brand .brand-fallback,.footer-brand .brand-logo{width:42px;height:42px;}
+.footer-brand span{font-family:var(--font-head);font-weight:800;font-size:20px;letter-spacing:1.5px;}
+.social-row{display:flex;gap:11px;margin-bottom:30px;flex-wrap:wrap;}
+.social-btn{width:42px;height:42px;border-radius:12px;background:var(--elevated);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--muted);transition:.25s;}
+.social-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-4px);}
+.social-btn.inactive{opacity:.35;cursor:default;}
+.social-btn.inactive:hover{background:var(--elevated);border-color:var(--border);color:var(--muted);transform:none;}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:26px;}
+.footer-links a{font-size:13.5px;color:var(--muted);transition:.2s;position:relative;}
+.footer-links a:hover{color:var(--accent);}
+.footer-disclaimer{color:#8B93A5;font-size:13px;max-width:720px;margin-bottom:14px;line-height:1.7;}
+.footer-copy{color:#6B7280;font-size:12.5px;letter-spacing:.3px;}
+.footer-copy b{color:var(--accent);font-weight:700;}
+
+/* Info pages */
+.info-page{max-width:820px;margin:0 auto;}
+.info-page h1{font-size:28px;margin-bottom:18px;display:flex;align-items:center;gap:13px;}
+.info-page h1 i{color:var(--accent);}
+.info-page h2{font-size:18px;margin:26px 0 10px;color:var(--accent);}
+.info-page p,.info-page li{color:#C9CFDB;font-size:14.5px;line-height:1.8;}
+.info-page ul{padding-left:22px;margin:8px 0;}
+.mirror-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:14px 18px;margin-bottom:10px;transition:.2s;}
+.mirror-item:hover{border-color:var(--accent);}
+.mirror-item i{color:var(--accent2);}
+.mirror-item span{flex:1;font-weight:600;font-size:14px;word-break:break-all;}
+
+/* Responsive */
+@media(max-width:860px){
+  .header-inner{min-height:64px;padding:0 16px;}
+  .brand-name{font-size:18px;}
+  .brand-logo,.brand-fallback{width:36px;height:36px;font-size:18px;}
+  .icon-btn{width:40px;height:40px;}
+  .container{padding:0 16px;}
+  .details-top{padding:110px 16px 30px;gap:18px;}
+  .details-cover{width:150px;}
+  .details-body{padding:20px 16px 50px;}
+  .footer-inner{padding:36px 16px 24px;}
+  .ad-slot{padding:0 16px;}
+  .anime-grid{grid-template-columns:repeat(2,1fr);gap:16px 12px;}
+  .hero-dots{right:18px;bottom:20px;}
+  .hero-content{padding:0 16px 44px;}
+}
+@media(max-width:400px){
+  .brand-name{font-size:15px;letter-spacing:1px;}
+  .acard-poster{height:230px;}
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- Loading screen -->
+<div id="loader">
+  <div class="loader-logo" id="loaderLogo">A</div>
+  <div class="loader-title" id="loaderTitle">ANIMEVERSE</div>
+  <div class="loader-tag" id="loaderTag">Your Universe of Anime.</div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<!-- Header -->
+<header class="main-header" id="mainHeader">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="icon-btn hamburger" id="menuBtn" aria-label="Menu">
+        <div class="bars"><span></span><span></span><span></span></div>
+      </button>
+    </div>
+    <a href="#/" class="header-brand" id="headerBrand" aria-label="Home"></a>
+    <div class="header-right">
+      <button class="icon-btn" id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+      <div style="position:relative;">
+        <button class="icon-btn" id="profileBtn" aria-label="Profile"><i class="fas fa-user" id="profileIcon"></i></button>
+        <div id="profileMenu"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Search overlay -->
+<div id="searchOverlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" id="globalSearch" placeholder="Search anime..." autocomplete="off">
+      <button class="search-close" id="searchClose"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="search-hint">Press Enter to see all results · ↑↓ to navigate · Esc to close</div>
+  </div>
+  <div class="search-suggest" id="searchSuggest"></div>
+  <div class="recent-chips" id="recentChips"></div>
+</div>
+
+<!-- Nav drawer -->
+<div id="drawerOverlay"></div>
+<aside id="drawer" aria-label="Navigation">
+  <div class="drawer-head">
+    <div class="brand-fallback" id="drawerLogo">A</div>
+    <span id="drawerTitle">ANIMEVERSE</span>
+    <button class="icon-btn" id="drawerClose" style="margin-left:auto;width:38px;height:38px;font-size:14px;"><i class="fas fa-xmark"></i></button>
+  </div>
+  <nav class="drawer-nav" id="drawerNav"></nav>
+</aside>
+
+<main id="app"></main>
+
+<!-- Footer -->
+<footer class="main-footer">
+  <div class="footer-inner">
+    <div class="footer-brand" id="footerBrand"></div>
+    <div class="social-row" id="socialRow"></div>
+    <nav class="footer-links">
+      <a href="#/terms">Terms of Service</a>
+      <a href="#/dmca">DMCA</a>
+      <a href="#/guides">Guides</a>
+      <a href="#/mirrors">Mirrors</a>
+      <a href="#/contact">Contact</a>
+      <a href="#/request">Request</a>
+    </nav>
+    <p class="footer-disclaimer" id="footerDisclaimer"></p>
+    <p class="footer-copy" id="footerCopy"></p>
+  </div>
+</footer>
+
+<div id="toasts"></div>
+<div id="modalRoot"></div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   3. CENTRALIZED CONFIGURATION
+========================================================= */
+const CONFIG = {
+    SITE_NAME: "ANIMEVERSE",
+    SITE_TAGLINE: "Your Universe of Anime.",
+    API_URL: "https://graphql.anilist.co",
+    ITEMS_PER_PAGE: 24,
+    STORAGE_PREFIX: "animeverse_",
+    DEFAULT_LANGUAGE: "sub",
+    DEFAULT_SERVER: "megacloud",
+    ENABLE_API_CACHE: true,
+    API_CACHE_DURATION: 15 * 60 * 1000,
+    ENABLE_ADS: false,
+    DATA_VERSION: 1
+};
+
+const BRAND_CONFIG = {
+    name: "ANIMEVERSE",
+    tagline: "Your Universe of Anime.",
+    logoUrl: "", // e.g. "logo.png" — leave empty to use gradient fallback
+    fallbackText: "A",
+    logoWidth: 48,
+    logoHeight: 48
+};
+
+const SOCIAL_LINKS = {
+    facebook: "",
+    x: "",
+    instagram: "",
+    telegram: "",
+    discord: ""
+};
+
+const FOOTER_CONFIG = {
+    copyrightName: "ANIMEVERSE",
+    disclaimer: "This does not store any files on our server, we only linked to the media which is hosted on 3rd party services.",
+    year: new Date().getFullYear(),
+    contactEmail: "",
+    requestFormUrl: "",
+    mirrors: [] // add mirror URLs here, e.g. ["https://mirror1.example.com"]
+};
+
+const AD_CONFIG = {
+    enabled: false,
+    banner: "",
+    native: "",
+    socialBar: "",
+    popunder: ""
+};
+
+/* =========================================================
+   11. STREAMING SERVER CONFIGURATION (AniList IDs only)
+========================================================= */
+function getMegaCloudUrl(anilistId, episodeNumber, language) {
+    return `https://megaplay.buzz/stream/ani/${anilistId}/${episodeNumber}/${language}`;
+}
+function getZokoAnimeUrl(anilistId, episodeNumber, language) {
+    return `https://zokoanime.video/stream/ani/${anilistId}/${episodeNumber}/${language}`;
+}
+function getVidNestUrl(anilistId, episodeNumber, language) {
+    return `https://vidnest.fun/anime/${anilistId}/${episodeNumber}/${language}`;
+}
+
+const STREAMING_SERVERS = {
+    megacloud: { name: "MegaCloud", baseUrl: "https://megaplay.buzz/stream/ani/", buildUrl: getMegaCloudUrl },
+    zokoanime: { name: "ZokoAnime", baseUrl: "https://zokoanime.video/stream/ani/", buildUrl: getZokoAnimeUrl },
+    vidnest:   { name: "VidNest",   baseUrl: "https://vidnest.fun/anime/",       buildUrl: getVidNestUrl }
+};
+
+const STREAM_LANGUAGES = { sub: "sub", dub: "dub" };
+
+/* =========================================================
+   26. UTILS
+========================================================= */
+const Utils = {
+    esc(s) {
+        return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    },
+    debounce(fn, delay = 400) {
+        let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), delay); };
+    },
+    fmtDate(d) {
+        if (!d || !d.year) return "TBA";
+        const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        let s = months[(d.month || 1) - 1] + " " + d.year;
+        if (d.day) s = d.day + " " + s;
+        return s;
+    },
+    fmtSeason(m) {
+        if (m.season && m.seasonYear) return Utils.cap(m.season) + " " + m.seasonYear;
+        return m.startDate && m.startDate.year ? String(m.startDate.year) : "TBA";
+    },
+    cap(s) { return s ? s.charAt(0) + s.slice(1).toLowerCase() : ""; },
+    statusLabel(s) {
+        return { RELEASING: "Airing", FINISHED: "Completed", NOT_YET_RELEASED: "Upcoming", CANCELLED: "Cancelled", HIATUS: "Hiatus" }[s] || s || "Unknown";
+    },
+    title(m) { return m.title.english || m.title.romaji || m.title.native || "Unknown"; },
+    romaji(m) { return m.title.romaji || m.title.english || "Unknown"; },
+    truncate(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; },
+    timeAgo(ts) {
+        const d = Date.now() - ts;
+        const m = Math.floor(d / 60000);
+        if (m < 1) return "just now";
+        if (m < 60) return m + "m ago";
+        const h = Math.floor(m / 60);
+        if (h < 24) return h + "h ago";
+        const days = Math.floor(h / 24);
+        if (days < 30) return days + "d ago";
+        return new Date(ts).toLocaleDateString();
+    },
+    // image fallback: swap broken images for a gradient placeholder
+    imgFallback(img) {
+        img.onerror = null;
+        const div = document.createElement("div");
+        div.style.cssText = "width:100%;height:100%;min-height:120px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:var(--font-head);font-weight:800;font-size:22px;";
+        div.textContent = BRAND_CONFIG.fallbackText;
+        img.replaceWith(div);
+    }
+};
+
+/* =========================================================
+   14. STORAGE MANAGER
+========================================================= */
+const DEFAULT_USER_DATA = {
+    profile: {
+        username: "", displayName: "", avatar: "", bio: "",
+        favoriteAnime: "",
+        preferredLanguage: CONFIG.DEFAULT_LANGUAGE,
+        preferredServer: CONFIG.DEFAULT_SERVER,
+        memberSince: null
+    },
+    watchlist: [],
+    favorites: [],
+    watching: [],
+    completed: [],
+    onHold: [],
+    dropped: [],
+    planToWatch: [],
+    watchHistory: [],
+    episodeProgress: {},
+    recentSearches: [],
+    settings: {
+        theme: "dark",
+        accent: "purple",
+        autoplayNext: false,
+        autoMarkWatched: false,
+        showAdultContent: false,
+        preferredFormat: "any"
+    },
+    version: CONFIG.DATA_VERSION
+};
+
+const StorageManager = {
+    key: CONFIG.STORAGE_PREFIX + "userdata",
+    cache: null,
+
+    get() {
+        if (this.cache) return this.cache;
+        try {
+            const raw = localStorage.getItem(this.key);
+            if (!raw) { this.cache = structuredClone(DEFAULT_USER_DATA); return this.cache; }
+            const parsed = JSON.parse(raw);
+            // merge over defaults to tolerate older/partial schemas
+            this.cache = Object.assign(structuredClone(DEFAULT_USER_DATA), parsed);
+            this.cache.profile = Object.assign(structuredClone(DEFAULT_USER_DATA.profile), parsed.profile || {});
+            this.cache.settings = Object.assign(structuredClone(DEFAULT_USER_DATA.settings), parsed.settings || {});
+        } catch (e) {
+            console.warn("Storage parse failed, resetting.", e);
+            this.cache = structuredClone(DEFAULT_USER_DATA);
+        }
+        return this.cache;
+    },
+
+    set(data) {
+        this.cache = data;
+        try {
+            localStorage.setItem(this.key, JSON.stringify(data));
+        } catch (e) {
+            UI.toast("Storage full — could not save. Try exporting & clearing old data.", "err");
+        }
+    },
+
+    save() { if (this.cache) this.set(this.cache); },
+
+    exportData() {
+        return JSON.stringify({ app: CONFIG.SITE_NAME, version: CONFIG.DATA_VERSION, exportedAt: new Date().toISOString(), data: this.get() }, null, 2);
+    },
+
+    importData(json) {
+        try {
+            const parsed = typeof json === "string" ? JSON.parse(json) : json;
+            const data = parsed.data || parsed;
+            if (!data || typeof data !== "object" || !("profile" in data) || !("settings" in data)) {
+                throw new Error("Unrecognized file format.");
+            }
+            this.set(Object.assign(structuredClone(DEFAULT_USER_DATA), data));
+            return true;
+        } catch (e) { return false; }
+    },
+
+    clearUserData() {
+        this.cache = structuredClone(DEFAULT_USER_DATA);
+        try { localStorage.removeItem(this.key); } catch (e) {}
+        this.cache = null;
+    }
+};
+
+/* =========================================================
+   6. ANILIST GRAPHQL API
+========================================================= */
+const AniListAPI = {
+    cache: new Map(),
+    inflight: new Map(),
+
+    MEDIA_FIELDS: `
+        id idMal
+        title { romaji english native }
+        coverImage { large extraLarge }
+        bannerImage
+        description(asHtml: false)
+        episodes duration status format season seasonYear
+        startDate { year month day } endDate { year month day }
+        genres tags { name }
+        averageScore meanScore popularity favourites
+        rankings { rank type context year }
+        studios(isMain: true) { nodes { name } }
+        trailer { id site thumbnail }
+        nextAiringEpisode { episode airingAt timeUntilAiring }
+        isAdult
+    `,
+
+    async request(query, variables = {}) {
+        const cacheKey = JSON.stringify([query, variables]);
+        if (CONFIG.ENABLE_API_CACHE) {
+            const hit = this.cache.get(cacheKey);
+            if (hit && Date.now() - hit.t < CONFIG.API_CACHE_DURATION) return hit.data;
+        }
+        if (this.inflight.has(cacheKey)) return this.inflight.get(cacheKey);
+        const p = (async () => {
+            for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                    const res = await fetch(CONFIG.API_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                        body: JSON.stringify({ query, variables })
+                    });
+                    if (res.status === 429) { await new Promise(r => setTimeout(r, 1500)); continue; }
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    const json = await res.json();
+                    if (json.errors) throw new Error(json.errors.map(e => e.message).join("; "));
+                    if (CONFIG.ENABLE_API_CACHE) this.cache.set(cacheKey, { t: Date.now(), data: json.data });
+                    return json.data;
+                } catch (e) {
+                    if (attempt === 1) throw e;
+                    await new Promise(r => setTimeout(r, 1200));
+                }
+            }
+        })();
+        this.inflight.set(cacheKey, p);
+        try { return await p; } finally { this.inflight.delete(cacheKey); }
+    },
+
+    adultFlag() { return StorageManager.get().settings.showAdultContent; },
+
+    async getTrending(page = 1, perPage = CONFIG.ITEMS_PER_PAGE) {
+        const d = await this.request(`query($p:Int,$pp:Int){ Page(page:$p,perPage:$pp){ pageInfo{hasNextPage} media(type:ANIME, sort:TRENDING_DESC, isAdult:${this.adultFlag()}) { ${this.MEDIA_FIELDS} } } }`, { p: page, pp: perPage });
+        return d.Page;
+    },
+    async getPopular(page = 1) {
+        const d = await this.request(`query($p:Int,$pp:Int){ Page(page:$p,perPage:$pp){ pageInfo{hasNextPage} media(type:ANIME, sort:POPULARITY_DESC, isAdult:${this.adultFlag()}) { ${this.MEDIA_FIELDS} } } }`, { p: page, pp: CONFIG.ITEMS_PER_PAGE });
+        return d.Page;
+    },
+    async getTopRated(page = 1) {
+        const d = await this.request(`query($p:Int,$pp:Int){ Page(page:$p,perPage:$pp){ pageInfo{hasNextPage} media(type:ANIME, sort:SCORE_DESC, isAdult:${this.adultFlag()}) { ${this.MEDIA_FIELDS} } } }`, { p: page, pp: CONFIG.ITEMS_PER_PAGE });
+        return d.Page;
+    },
+    async getAiring(page = 1) {
+        const d = await this.request(`query($p:Int,$pp:Int){ Page(page:$p,perPage:$pp){ pageInfo{hasNextPage} media(type:ANIME, status:RELEASING, sort:POPULARITY_DESC, isAdult:${this.adultFlag()}) { ${this.MEDIA_FIELDS} } } }`, { p: page, pp: CONFIG.ITEMS_PER_PAGE });
+        return d.Page;
+    },
+    async getUpcoming(page = 1) {
+        const d = await this.request(`query($p:Int,$pp:Int){ Page(page:$p,perPage:$pp){ pageInfo{hasNextPage} media(type:ANIME, status:NOT_YET_RELEASED, sort:POPULARITY_DESC, isAdult:${this.adultFlag()}) { ${this.MEDIA_FIELDS} } } }`, { p: page, pp: CONFIG.ITEMS_PER_PAGE });
+        return d.Page;
+    },
+    async getMovies(page = 1) {
+        const d = await this.request(`query($p:Int,$pp:Int){ Page(page:$p,perPage:$pp){ pageInfo{hasNextPage} media(type:ANIME, format:MOVIE, sort:POPULARITY_DESC, isAdult:${this.adultFlag()}) { ${this.MEDIA_FIELDS} } } }`, { p: page, pp: CONFIG.ITEMS_PER_PAGE });
+        return d.Page;
+    },
+    async getSeasonalAnime(season, year, page = 1) {
+        const d = await this.request(`query($p:Int,$pp:Int,$s:MediaSeason,$y:Int){ Page(page:$p,perPage:$pp){ pageInfo{hasNextPage} media(type:ANIME, season:$s, seasonYear:$y, sort:POPULARITY_DESC, isAdult:${this.adultFlag()}) { ${this.MEDIA_FIELDS} } } }`, { p: page, pp: CONFIG.ITEMS_PER_PAGE, s: season, y: year });
+        return d.Page;
+    },
+    async searchAnime(query, page = 1) {
+        const d = await this.request(`query($q:String,$p:Int,$pp:Int){ Page(page:$p,perPage:$pp){ pageInfo{hasNextPage total} media(type:ANIME, search:$q, sort:SEARCH_MATCH, isAdult:${this.adultFlag()}) { ${this.MEDIA_FIELDS} } } }`, { q: query, p: page, pp: CONFIG.ITEMS_PER_PAGE });
+        return d.Page;
+    },
+    async getAnimeDetails(id) {
+        const d = await this.request(`query($id:Int){ Media(id:$id, type:ANIME){ ${this.MEDIA_FIELDS}
+            characters(sort:ROLE, perPage:12) { edges { role node { name { full } image { large } } voiceActors(language:JAPANESE) { name { full } } } }
+            relations { edges { relationType node { id type title { romaji english } coverImage { large } format status } } }
+            recommendations(perPage:12, sort:RATING_DESC) { nodes { rating mediaRecommendation { id title { romaji english } coverImage { large } format status averageScore } } }
+        } }`, { id });
+        return d.Media;
+    },
+    async getAnimeByGenre(genre, page = 1) {
+        const d = await this.request(`query($g:String,$p:Int,$pp:Int){ Page(page:$p,perPage:$pp){ pageInfo{hasNextPage} media(type:ANIME, genre:$g, sort:POPULARITY_DESC, isAdult:${this.adultFlag()}) { ${this.MEDIA_FIELDS} } } }`, { g: genre, p: page, pp: CONFIG.ITEMS_PER_PAGE });
+        return d.Page;
+    },
+    async getAnimeByFilters(filters, page = 1) {
+        const sortMap = { popularity: "POPULARITY_DESC", trending: "TRENDING_DESC", score: "SCORE_DESC", date: "START_DATE_DESC", title: "TITLE_ENGLISH", favorites: "FAVOURITES_DESC" };
+        const vars = { p: page, pp: CONFIG.ITEMS_PER_PAGE };
+        let args = "type:ANIME";
+        if (filters.genre) { args += ", genre:$genre"; vars.genre = filters.genre; }
+        if (filters.format && filters.format !== "any") { args += ", format:$format"; vars.format = filters.format; }
+        if (filters.season && filters.season !== "any") { args += ", season:$season"; vars.season = filters.season; }
+        if (filters.year) { args += ", seasonYear:$year"; vars.year = parseInt(filters.year, 10); }
+        if (filters.status && filters.status !== "any") { args += ", status:$status"; vars.status = filters.status; }
+        if (filters.minScore) { args += ", averageScore_greater:$minScore"; vars.minScore = parseInt(filters.minScore, 10); }
+        args += ", sort:" + (sortMap[filters.sort] || "POPULARITY_DESC");
+        args += ", isAdult:" + this.adultFlag();
+        const d = await this.request(`query($p:Int,$pp:Int${filters.genre?",$genre:String":""}${filters.format&&filters.format!=="any"?",$format:MediaFormat":""}${filters.season&&filters.season!=="any"?",$season:MediaSeason":""}${filters.year?",$year:Int":""}${filters.status&&filters.status!=="any"?",$status:MediaStatus":""}${filters.minScore?",$minScore:Int":""}){ Page(page:$p,perPage:$pp){ pageInfo{hasNextPage total} media(${args}) { ${this.MEDIA_FIELDS} } } }`, vars);
+        return d.Page;
+    },
+    async getRecommendations(id) {
+        const d = await this.request(`query($id:Int){ Media(id:$id, type:ANIME){ recommendations(perPage:12, sort:RATING_DESC) { nodes { rating mediaRecommendation { id title { romaji english } coverImage { large } format status averageScore } } } } }`, { id });
+        return d.Media.recommendations.nodes.map(n => n.mediaRecommendation).filter(Boolean);
+    },
+    async getRelatedAnime(id) {
+        const d = await this.request(`query($id:Int){ Media(id:$id, type:ANIME){ relations { edges { relationType node { id type title { romaji english } coverImage { large } format status seasonYear } } } } }`, { id });
+        return d.Media.relations.edges.map(e => ({ relation: e.relationType, ...e.node }));
+    },
+    async getCharacters(id) {
+        const d = await this.request(`query($id:Int){ Media(id:$id, type:ANIME){ characters(sort:ROLE, perPage:25) { edges { role node { name { full } image { large } } voiceActors(language:JAPANESE) { name { full } } } } } }`, { id });
+        return d.Media.characters.edges;
+    },
+    async getGenres() {
+        const d = await this.request(`{ GenreCollection }`);
+        return d.GenreCollection;
+    },
+    async getAiringSchedule(id) {
+        const d = await this.request(`query($id:Int){ Media(id:$id, type:ANIME){ nextAiringEpisode { episode airingAt timeUntilAiring } airingSchedule(notYetAired:true, perPage:25) { nodes { episode airingAt } } } }`, { id });
+        return d.Media;
+    }
+};
+
+/* =========================================================
+   USER DATA HELPERS (watchlist / favorites / progress)
+========================================================= */
+const User = {
+    data() { return StorageManager.get(); },
+    inList(list, id) { return this.data()[list].some(x => x.id === id); },
+
+    addTo(list, media) {
+        const d = this.data();
+        if (d[list].some(x => x.id === media.id)) return false;
+        d[list].unshift({ id: media.id, title: Utils.title(media), cover: media.coverImage.large, addedAt: Date.now() });
+        StorageManager.save();
+        return true;
+    },
+    removeFrom(list, id) {
+        const d = this.data();
+        d[list] = d[list].filter(x => x.id !== id);
+        StorageManager.save();
+    },
+    toggle(list, media) {
+        if (this.inList(list, media.id)) { this.removeFrom(list, media.id); return false; }
+        this.addTo(list, media); return true;
+    },
+
+    setStatus(status, media) { // status: watching|completed|onHold|dropped|planToWatch
+        const d = this.data();
+        ["watching","completed","onHold","dropped","planToWatch"].forEach(l => {
+            d[l] = d[l].filter(x => x.id !== media.id);
+        });
+        d[status].unshift({ id: media.id, title: Utils.title(media), cover: media.coverImage.large, addedAt: Date.now() });
+        StorageManager.save();
+    },
+    statusOf(id) {
+        const d = this.data();
+        for (const l of ["watching","completed","onHold","dropped","planToWatch"]) {
+            if (d[l].some(x => x.id === id)) return l;
+        }
+        return null;
+    },
+
+    progress(id) { return this.data().episodeProgress[id] || null; },
+
+    markWatched(id, media, ep, total) {
+        const d = this.data();
+        const p = d.episodeProgress[id] || { watched: [], current: 0 };
+        if (!p.watched.includes(ep)) p.watched.push(ep);
+        p.watched.sort((a,b)=>a-b);
+        p.current = Math.max(p.current || 0, ep);
+        if (media) { p.title = Utils.title(media); p.cover = media.coverImage.large; }
+        if (total) p.total = total;
+        p.updatedAt = Date.now();
+        d.episodeProgress[id] = p;
+        // auto status
+        if (total && p.watched.length >= total) this.setStatus("completed", media || { id, title: p.title, coverImage: { large: p.cover } });
+        else if (media && !this.statusOf(id)) this.setStatus("watching", media);
+        this.pushHistory(id, p.title, p.cover, ep);
+        StorageManager.save();
+    },
+    markUnwatched(id, ep) {
+        const d = this.data();
+        const p = d.episodeProgress[id];
+        if (!p) return;
+        p.watched = p.watched.filter(e => e !== ep);
+        d.episodeProgress[id] = p;
+        StorageManager.save();
+    },
+    pushHistory(id, title, cover, ep) {
+        const d = this.data();
+        d.watchHistory = d.watchHistory.filter(h => !(h.id === id && h.episode === ep));
+        d.watchHistory.unshift({ id, title, cover, episode: ep, time: Date.now() });
+        d.watchHistory = d.watchHistory.slice(0, 100);
+    },
+    continueWatching() {
+        const d = this.data();
+        return Object.entries(d.episodeProgress)
+            .map(([id, p]) => ({ id: +id, ...p }))
+            .filter(p => p.current > 0 && p.watched.length < (p.total || Infinity))
+            .sort((a, b) => b.updatedAt - a.updatedAt);
+    }
+};
+
+/* =========================================================
+   UI CORE — components, toast, modals, cards
+========================================================= */
+const UI = {
+    app: null,
+    init() {
+        this.app = document.getElementById("app");
+        // global image fallback delegation
+        document.addEventListener("error", e => {
+            if (e.target.tagName === "IMG") Utils.imgFallback(e.target);
+        }, true);
+    },
+
+    toast(msg, type = "") {
+        const box = document.getElementById("toasts");
+        const t = document.createElement("div");
+        t.className = "toast " + type;
+        t.textContent = msg;
+        box.appendChild(t);
+        setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), 320); }, 3200);
+    },
+
+    modal(html) {
+        const root = document.getElementById("modalRoot");
+        root.innerHTML = `<div class="modal-overlay" id="mOverlay"><div class="modal">${html}</div></div>`;
+        const ov = document.getElementById("mOverlay");
+        requestAnimationFrame(() => ov.classList.add("open"));
+        ov.addEventListener("click", e => { if (e.target === ov) UI.closeModal(); });
+        return ov;
+    },
+    closeModal() {
+        const ov = document.getElementById("mOverlay");
+        if (ov) { ov.classList.remove("open"); setTimeout(() => { document.getElementById("modalRoot").innerHTML = ""; }, 260); }
+    },
+
+    confirm(title, msg, onYes, yesLabel = "Confirm") {
+        const ov = this.modal(`
+            <h3>${Utils.esc(title)}</h3>
+            <p class="m-sub">${Utils.esc(msg)}</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline btn-sm" id="mNo">Cancel</button>
+                <button class="btn btn-danger btn-sm" id="mYes">${Utils.esc(yesLabel)}</button>
+            </div>`);
+        ov.querySelector("#mNo").onclick = () => UI.closeModal();
+        ov.querySelector("#mYes").onclick = () => { UI.closeModal(); onYes(); };
+    },
+
+    skelCards(n = 8) {
+        return Array.from({ length: n }, () =>
+            `<div class="skel-card"><div class="skel skel-poster"></div><div class="skel skel-line" style="width:85%"></div><div class="skel skel-line" style="width:55%"></div></div>`
+        ).join("");
+    },
+    skelGrid(n = 12) {
+        return `<div class="anime-grid">${Array.from({ length: n }, () =>
+            `<div class="skel-card"><div class="skel skel-poster"></div><div class="skel skel-line" style="width:85%"></div><div class="skel skel-line" style="width:55%"></div></div>`).join("")}</div>`;
+    },
+    emptyState(icon, title, msg, actionHtml = "") {
+        return `<div class="empty-state"><i class="fas ${icon}"></i><h3>${Utils.esc(title)}</h3><p>${Utils.esc(msg)}</p>${actionHtml}</div>`;
+    },
+    errorState(msg, retryFnName) {
+        return `<div class="empty-state"><i class="fas fa-plug-circle-xmark"></i><h3>Something went wrong</h3><p>${Utils.esc(msg)}</p><button class="btn btn-primary btn-sm" onclick="${retryFnName}"><i class="fas fa-rotate-right"></i> Retry</button></div>`;
+    },
+
+    /* --- Anime card --- */
+    card(m, opts = {}) {
+        const w = User.progress(m.id);
+        const watched = w && w.watched.length ? w.watched.length : 0;
+        const subDub = (m.episodes && opts.showLang) ? `<span class="badge sub-dub">SUB</span>` : "";
+        return `
+        <div class="acard" data-id="${m.id}">
+            <div class="acard-poster" onclick="Router.go('/details/${m.id}')">
+                <img loading="lazy" src="${m.coverImage.large}" alt="${Utils.esc(Utils.title(m))}">
+                <div class="acard-badges">
+                    ${m.averageScore ? `<span class="badge score"><i class="fas fa-star" style="font-size:9px"></i> ${(m.averageScore/10).toFixed(1)}</span>` : ""}
+                    <span class="badge format">${Utils.esc(m.format || "TV")}</span>
+                </div>
+                ${subDub}
+                ${m.episodes ? `<span class="badge ep">EP ${m.episodes}</span>` : ""}
+                ${watched ? `<span class="badge watched"><i class="fas fa-check"></i> ${watched}${m.episodes ? "/" + m.episodes : ""}</span>` : ""}
+                <div class="acard-quick">
+                    <button class="quick-btn" title="Watch" onclick="event.stopPropagation();Router.go('/watch/${m.id}/1')"><i class="fas fa-play"></i></button>
+                    <button class="quick-btn" title="Watchlist" onclick="event.stopPropagation();PageActions.toggleList(event,'watchlist',${m.id})"><i class="fas ${User.inList('watchlist', m.id) ? 'fa-minus' : 'fa-plus'}"></i></button>
+                    <button class="quick-btn" title="Favorite" onclick="event.stopPropagation();PageActions.toggleList(event,'favorites',${m.id})"><i class="fas ${User.inList('favorites', m.id) ? 'fa-heart' : 'fa-heart'} ${User.inList('favorites', m.id) ? '' : 'far'}"></i></button>
+                </div>
+            </div>
+            <div class="acard-info">
+                <div class="acard-title" title="${Utils.esc(Utils.title(m))}">${Utils.esc(Utils.title(m))}</div>
+                <div class="acard-sub">${Utils.esc(Utils.fmtSeason(m))} · ${Utils.esc(Utils.statusLabel(m.status))}</div>
+            </div>
+        </div>`;
+    },
+
+    /* --- Horizontal section with arrows --- */
+    async section(id, title, icon, fetcher, opts = {}) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = `<div class="hscroll"><div class="hscroll-track">${this.skelCards(8)}</div></div>`;
+        try {
+            const page = await fetcher(1);
+            const media = page.media || [];
+            if (!media.length) { el.innerHTML = this.emptyState("fa-box-open", "Nothing here yet", "We couldn't find any anime for this section."); return; }
+            el.innerHTML = `
+            <div class="hscroll">
+                <button class="hs-arrow prev" onclick="UI.scrollH(this,-1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="hscroll-track">${media.map(m => this.card(m, opts)).join("")}</div>
+                <button class="hs-arrow next" onclick="UI.scrollH(this,1)"><i class="fas fa-chevron-right"></i></button>
+            </div>`;
+        } catch (e) {
+            console.error(e);
+            el.innerHTML = this.errorState("Could not load this section. Please check your connection.", `Views.home()`);
+        }
+    },
+    scrollH(btn, dir) {
+        const track = btn.parentElement.querySelector(".hscroll-track");
+        track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: "smooth" });
+    },
+
+    adSlot(name) {
+        if (!AD_CONFIG.enabled) {
+            return `<div class="ad-slot"><div class="ad-box"><i class="fas fa-rectangle-ad"></i><span>Ad Space — ${Utils.esc(name)}</span><small>Place your Adsterra code in AD_CONFIG (${Utils.esc(name)})</small></div></div>`;
+        }
+        const code = AD_CONFIG[name];
+        return `<div class="ad-slot">${code ? code : `<div class="ad-box"><span>Ad — ${Utils.esc(name)}</span></div>`}</div>`;
+    }
+};
+
+/* Global page-level actions (watchlist/favorites toggles that re-render in place) */
+const PageActions = {
+    _mediaCache: {},
+    async toggleList(ev, list, id) {
+        ev.stopPropagation();
+        try {
+            let m = this._mediaCache[id];
+            if (!m) {
+                m = await AniListAPI.getAnimeDetails(id);
+                this._mediaCache[id] = m;
+            }
+            const added = User.toggle(list, m);
+            UI.toast(added ? `Added to ${list === "watchlist" ? "Watchlist" : "Favorites"}` : `Removed from ${list === "watchlist" ? "Watchlist" : "Favorites"}`, added ? "ok" : "");
+            Router.refresh();
+        } catch (e) { UI.toast("Could not update list.", "err"); }
+    },
+    toggleFavQuick(ev, id) { this.toggleList(ev, "favorites", id); },
+    toggleWatchQuick(ev, id) { this.toggleList(ev, "watchlist", id); }
+};
+
+/* =========================================================
+   7. HOMEPAGE
+========================================================= */
+const Views = {
+    heroTimer: null,
+    heroList: [],
+    heroIndex: 0,
+
+    async home() {
+        const d = StorageManager.get();
+        const cw = User.continueWatching();
+        const recent = d.watchHistory.slice(0, 12);
+
+        UI.app.innerHTML = `
+        <section class="hero" id="hero">
+            <div class="hero-bg" id="heroBg"></div>
+            <div class="hero-shade"></div>
+            <div class="hero-content" id="heroContent">
+                <div class="skel skel-line" style="width:160px;height:14px;margin-bottom:14px"></div>
+                <div class="skel skel-line" style="width:55%;height:44px;margin-bottom:12px"></div>
+                <div class="skel skel-line" style="width:70%;height:14px;margin-bottom:18px"></div>
+            </div>
+            <div class="hero-dots" id="heroDots"></div>
+        </section>
+        <div class="container">
+            ${UI.adSlot("banner")}
+            <section class="section">
+                <div class="section-head"><h2 class="section-title"><i class="fas fa-fire"></i> Trending Anime</h2><a class="view-all" href="#/anime">View All <i class="fas fa-arrow-right"></i></a></div>
+                <div id="sec-trending"></div>
+            </section>
+            ${cw.length ? `
+            <section class="section">
+                <div class="section-head"><h2 class="section-title"><i class="fas fa-clock-rotate-left"></i> Continue Watching</h2><a class="view-all" href="#/history">History <i class="fas fa-arrow-right"></i></a></div>
+                <div class="hscroll"><div class="hscroll-track">${cw.map(p => this._progressCard(p)).join("")}</div></div>
+            </section>` : ""}
+            <section class="section">
+                <div class="section-head"><h2 class="section-title"><i class="fas fa-star"></i> Popular Anime</h2><a class="view-all" href="#/anime">View All <i class="fas fa-arrow-right"></i></a></div>
+                <div id="sec-popular"></div>
+            </section>
+            ${UI.adSlot("native")}
+            <section class="section">
+                <div class="section-head"><h2 class="section-title"><i class="fas fa-broadcast-tower"></i> Currently Airing</h2><a class="view-all" href="#/anime">View All <i class="fas fa-arrow-right"></i></a></div>
+                <div id="sec-airing"></div>
+            </section>
+            <section class="section">
+                <div class="section-head"><h2 class="section-title"><i class="fas fa-calendar-star"></i> Upcoming Anime</h2><a class="view-all" href="#/anime">View All <i class="fas fa-arrow-right"></i></a></div>
+                <div id="sec-upcoming"></div>
+            </section>
+            <section class="section">
+                <div class="section-head"><h2 class="section-title"><i class="fas fa-ranking-star"></i> Top Rated Anime</h2><a class="view-all" href="#/anime">View All <i class="fas fa-arrow-right"></i></a></div>
+                <div id="sec-top"></div>
+            </section>
+            <section class="section">
+                <div class="section-head"><h2 class="section-title"><i class="fas fa-film"></i> Anime Movies</h2><a class="view-all" href="#/movies">View All <i class="fas fa-arrow-right"></i></a></div>
+                <div id="sec-movies"></div>
+            </section>
+            <section class="section">
+                <div class="section-head"><h2 class="section-title"><i class="fas fa-leaf"></i> This Season</h2><a class="view-all" href="#/anime">View All <i class="fas fa-arrow-right"></i></a></div>
+                <div id="sec-seasonal"></div>
+            </section>
+            <section class="section">
+                <div class="section-head"><h2 class="section-title"><i class="fas fa-heart"></i> Recommended For You</h2></div>
+                <div id="sec-reco"></div>
+            </section>
+            ${recent.length ? `
+            <section class="section">
+                <div class="section-head"><h2 class="section-title"><i class="fas fa-history"></i> Recently Watched</h2><a class="view-all" href="#/history">Watch History <i class="fas fa-arrow-right"></i></a></div>
+                <div class="hscroll"><div class="hscroll-track">${recent.map(h => `
+                    <div class="acard" style="width:178px" data-id="${h.id}">
+                        <div class="acard-poster" onclick="Router.go('/watch/${h.id}/${h.episode}')">
+                            <img loading="lazy" src="${h.cover}" alt="">
+                            <span class="badge format" style="position:absolute;top:8px;left:8px">EP ${h.episode}</span>
+                        </div>
+                        <div class="acard-info"><div class="acard-title">${Utils.esc(h.title)}</div><div class="acard-sub">${Utils.timeAgo(h.time)}</div></div>
+                    </div>`).join("")}</div></div>
+            </section>` : ""}
+            ${UI.adSlot("mobile")}
+        </div>`;
+
+        // Load hero from trending
+        this._loadHero();
+        // Load sections sequentially-ish but parallel is fine (dedup handles it)
+        UI.section("sec-trending", "", "", p => AniListAPI.getTrending(p), { showLang: true });
+        UI.section("sec-popular", "", "", p => AniListAPI.getPopular(p));
+        UI.section("sec-airing", "", "", p => AniListAPI.getAiring(p));
+        UI.section("sec-upcoming", "", "", p => AniListAPI.getUpcoming(p));
+        UI.section("sec-top", "", "", p => AniListAPI.getTopRated(p));
+        UI.section("sec-movies", "", "", p => AniListAPI.getMovies(p));
+        const now = new Date();
+        const season = ["WINTER","SPRING","SUMMER","FALL"][Math.floor(((now.getMonth() + 1) % 12) / 3)];
+        UI.section("sec-seasonal", "", "", p => AniListAPI.getSeasonalAnime(season, now.getFullYear(), p));
+        this._loadRecommendations();
+    },
+
+    _progressCard(p) {
+        const pct = p.total ? Math.round(p.watched.length / p.total * 100) : null;
+        return `
+        <div class="acard" data-id="${p.id}">
+            <div class="acard-poster" onclick="Router.go('/watch/${p.id}/${p.current}')">
+                <img loading="lazy" src="${p.cover || ""}" alt="">
+                <span class="badge format" style="position:absolute;top:8px;left:8px">EP ${p.current}</span>
+                <div style="position:absolute;bottom:0;left:0;right:0;height:4px;background:rgba(255,255,255,.18);z-index:2"><div style="height:100%;width:${pct ?? 10}%;background:var(--accent2)"></div></div>
+            </div>
+            <div class="acard-info"><div class="acard-title">${Utils.esc(p.title || "Unknown")}</div><div class="acard-sub">${p.watched.length} ep watched${p.total ? " · " + pct + "%" : ""}</div></div>
+        </div>`;
+    },
+
+    async _loadHero() {
+        try {
+            const page = await AniListAPI.getTrending(1, 8);
+            this.heroList = page.media.filter(m => m.bannerImage);
+            if (!this.heroList.length) this.heroList = page.media.slice(0, 5);
+            this.heroIndex = 0;
+            if (!this.heroList.length) throw new Error("empty");
+            this._renderHero();
+            clearInterval(this.heroTimer);
+            this.heroTimer = setInterval(() => this._nextHero(), 9000);
+        } catch (e) {
+            document.getElementById("heroContent").innerHTML = UI.errorState("Could not load featured anime.", "Views.home()");
+        }
+    },
+    _nextHero() { if (!this.heroList.length) return; this.heroIndex = (this.heroIndex + 1) % this.heroList.length; this._renderHero(); },
+    _renderHero() {
+        const m = this.heroList[this.heroIndex];
+        const bg = document.getElementById("heroBg");
+        if (!bg) return;
+        bg.style.opacity = 0;
+        setTimeout(() => {
+            bg.style.backgroundImage = `url("${m.bannerImage || m.coverImage.extraLarge || m.coverImage.large}")`;
+            bg.style.opacity = 1;
+        }, 350);
+        const statusOf = User.statusOf(m.id);
+        document.getElementById("heroContent").innerHTML = `
+            <div class="hero-kicker">#${this.heroIndex + 1} Trending Now</div>
+            <h1 class="hero-title">${Utils.esc(Utils.title(m))}</h1>
+            ${m.title.native && m.title.native !== Utils.title(m) ? `<div class="hero-alt">${Utils.esc(m.title.native)}</div>` : ""}
+            <p class="hero-desc">${Utils.esc(Utils.truncate((m.description || "").replace(/<[^>]*>/g, ""), 260))}</p>
+            <div class="hero-meta">
+                ${m.averageScore ? `<span class="meta-pill score"><i class="fas fa-star"></i> ${(m.averageScore/10).toFixed(1)}</span>` : ""}
+                <span class="meta-pill">${Utils.esc(Utils.fmtSeason(m))}</span>
+                <span class="meta-pill">${Utils.esc(m.format || "TV")}</span>
+                ${m.episodes ? `<span class="meta-pill"><i class="fas fa-layer-group"></i> ${m.episodes} EP</span>` : ""}
+                <span class="meta-pill">${Utils.esc(Utils.statusLabel(m.status))}</span>
+                ${(m.genres || []).slice(0,3).map(g => `<span class="meta-pill">${Utils.esc(g)}</span>`).join("")}
+            </div>
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="Router.go('/watch/${m.id}/1')"><i class="fas fa-play"></i> Watch Now</button>
+                <button class="btn btn-ghost" onclick="Router.go('/details/${m.id}')"><i class="fas fa-circle-info"></i> View Details</button>
+                <button class="btn btn-ghost" onclick="PageActions.toggleWatchQuick(event, ${m.id})"><i class="fas ${User.inList('watchlist', m.id) ? 'fa-minus' : 'fa-plus'}"></i> ${User.inList('watchlist', m.id) ? "In Watchlist" : "Watchlist"}</button>
+                <button class="btn btn-ghost" onclick="PageActions.toggleFavQuick(event, ${m.id})"><i class="fas ${User.inList('favorites', m.id) ? 'fa-heart' : 'fa-heart far'}"></i> ${User.inList('favorites', m.id) ? "Favorited" : "Favorite"}</button>
+            </div>`;
+        document.getElementById("heroDots").innerHTML = this.heroList.map((_, i) =>
+            `<button class="hero-dot ${i === this.heroIndex ? "active" : ""}" onclick="event.stopPropagation();Views.heroIndex=${i};Views._renderHero()"></button>`).join("");
+    },
+
+    async _loadRecommendations() {
+        const d = StorageManager.get();
+        const seed = d.favorites[0] || d.watchHistory[0];
+        const el = document.getElementById("sec-reco");
+        if (!el) return;
+        try {
+            let media = [];
+            if (seed) {
+                media = await AniListAPI.getRecommendations(seed.id);
+            }
+            if (!media.length) {
+                const page = await AniListAPI.getTopRated(1);
+                media = page.media.slice(0, 12);
+            }
+            el.innerHTML = `<div class="hscroll"><div class="hscroll-track">${media.map(m => UI.card(m)).join("")}</div></div>`;
+        } catch (e) {
+            el.innerHTML = "";
+        }
+    },
+
+    /* --- 8. DISCOVERY PAGE (with filters) --- */
+    discoverState: { page: 1, filters: {}, genre: null },
+
+    async anime(params = {}) {
+        this.discoverState = { page: 1, filters: {}, genre: null };
+        const q = new URLSearchParams(params.query || "");
+        this.discoverState.filters = {
+            genre: q.get("genre") || "",
+            format: q.get("format") || "any",
+            season: q.get("season") || "any",
+            year: q.get("year") || "",
+            status: q.get("status") || "any",
+            minScore: q.get("minScore") || "",
+            sort: q.get("sort") || "popularity",
+            search: q.get("q") || ""
+        };
+        this.discoverState.genre = this.discoverState.filters.genre || null;
+
+        const years = [];
+        const cur = new Date().getFullYear();
+        for (let y = cur + 1; y >= 1960; y--) years.push(y);
+
+        UI.app.innerHTML = `
+        <div class="container page">
+            <div class="page-head">
+                <h1 class="page-title"><i class="fas fa-compass"></i> ${this.discoverState.genre ? Utils.esc(this.discoverState.genre) : "Discover Anime"}</h1>
+                <span class="ep-count" id="discTotal"></span>
+            </div>
+            <div class="filter-bar">
+                <div class="filter-field"><label>Search</label><input id="fSearch" placeholder="Title..." value="${Utils.esc(this.discoverState.filters.search)}"></div>
+                <div class="filter-field"><label>Genre</label><input id="fGenre" placeholder="e.g. Action" value="${Utils.esc(this.discoverState.filters.genre)}" list="genreList"><datalist id="genreList"></datalist></div>
+                <div class="filter-field"><label>Format</label><select id="fFormat">
+                    ${["any","TV","TV_SHORT","MOVIE","SPECIAL","OVA","ONA","MUSIC"].map(f => `<option ${this.discoverState.filters.format===f?"selected":""}>${f}</option>`).join("")}
+                </select></div>
+                <div class="filter-field"><label>Season</label><select id="fSeason">
+                    ${["any","WINTER","SPRING","SUMMER","FALL"].map(s => `<option ${this.discoverState.filters.season===s?"selected":""}>${s}</option>`).join("")}
+                </select></div>
+                <div class="filter-field"><label>Year</label><select id="fYear">
+                    <option value="">Any</option>${years.map(y => `<option ${String(this.discoverState.filters.year)===String(y)?"selected":""}>${y}</option>`).join("")}
+                </select></div>
+                <div class="filter-field"><label>Status</label><select id="fStatus">
+                    ${[["any","Any"],["RELEASING","Airing"],["FINISHED","Completed"],["NOT_YET_RELEASED","Upcoming"],["HIATUS","Hiatus"],["CANCELLED","Cancelled"]].map(([v,l]) => `<option value="${v}" ${this.discoverState.filters.status===v?"selected":""}>${l}</option>`).join("")}
+                </select></div>
+                <div class="filter-field"><label>Min Score</label><select id="fScore">
+                    <option value="">Any</option>${[90,80,70,60,50].map(s => `<option value="${s}" ${String(this.discoverState.filters.minScore)===String(s)?"selected":""}>${s/10}+</option>`).join("")}
+                </select></div>
+                <div class="filter-field"><label>Sort By</label><select id="fSort">
+                    ${[["popularity","Popularity"],["trending","Trending"],["score","Average Score"],["date","Release Date"],["title","Title"],["favorites","Favorites"]].map(([v,l]) => `<option value="${v}" ${this.discoverState.filters.sort===v?"selected":""}>${l}</option>`).join("")}
+                </select></div>
+            </div>
+            <div id="discResults">${UI.skelGrid(12)}</div>
+            <div class="load-more-wrap"><button class="btn btn-outline" id="loadMore" style="display:none"><i class="fas fa-plus"></i> Load More</button></div>
+        </div>`;
+
+        AniListAPI.getGenres().then(g => {
+            const dl = document.getElementById("genreList");
+            if (dl) dl.innerHTML = g.map(x => `<option value="${Utils.esc(x)}">`).join("");
+        }).catch(() => {});
+
+        const apply = Utils.debounce(() => {
+            this.discoverState.filters = {
+                search: document.getElementById("fSearch").value.trim(),
+                genre: document.getElementById("fGenre").value.trim(),
+                format: document.getElementById("fFormat").value,
+                season: document.getElementById("fSeason").value,
+                year: document.getElementById("fYear").value,
+                status: document.getElementById("fStatus").value,
+                minScore: document.getElementById("fScore").value,
+                sort: document.getElementById("fSort").value
+            };
+            this.discoverState.page = 1;
+            this._loadDiscover(false);
+        }, 450);
+
+        ["fSearch","fGenre"].forEach(id => document.getElementById(id).addEventListener("input", apply));
+        ["fFormat","fSeason","fYear","fStatus","fScore","fSort"].forEach(id => document.getElementById(id).addEventListener("change", apply));
+        document.getElementById("loadMore").addEventListener("click", () => { this.discoverState.page++; this._loadDiscover(true); });
+
+        this._loadDiscover(false);
+    },
+
+    async _loadDiscover(append) {
+        const box = document.getElementById("discResults");
+        const btn = document.getElementById("loadMore");
+        if (!append) box.innerHTML = UI.skelGrid(12);
+        try {
+            const f = this.discoverState.filters;
+            const page = await AniListAPI.getAnimeByFilters(f, this.discoverState.page);
+            const media = page.media || [];
+            const total = page.pageInfo.total;
+            document.getElementById("discTotal").textContent = total ? total.toLocaleString() + " results" : "";
+            if (!media.length && !append) {
+                box.innerHTML = UI.emptyState("fa-face-frown", "No anime found", "Try adjusting your filters or search terms.");
+                btn.style.display = "none";
+                return;
+            }
+            const html = media.map(m => UI.card(m)).join("");
+            if (append) box.insertAdjacentHTML("beforeend", html);
+            else box.innerHTML = `<div class="anime-grid">${html}</div>`;
+            btn.style.display = page.pageInfo.hasNextPage ? "inline-flex" : "none";
+        } catch (e) {
+            console.error(e);
+            if (!append) box.innerHTML = UI.errorState("Could not load anime. Please try again.", "Views.anime()");
+        }
+    },
+
+    movies() { Router.go("/anime?format=MOVIE&sort=popularity"); },
+
+    /* --- 9. DETAILS PAGE --- */
+    async details(id) {
+        UI.app.innerHTML = `<div class="container page">${UI.skelGrid(6)}</div>`;
+        let m;
+        try { m = await AniListAPI.getAnimeDetails(+id); }
+        catch (e) {
+            UI.app.innerHTML = `<div class="container page">${UI.errorState("Could not load anime details. It may not exist or the API is unreachable.", "Router.refresh()")}</div>`;
+            return;
+        }
+        if (!m || m.type !== "ANIME") {
+            UI.app.innerHTML = `<div class="container page">${UI.emptyState("fa-circle-question", "Anime not found", "This title could not be found on AniList.")}</div>`;
+            return;
+        }
+        PageActions._mediaCache[m.id] = m;
+        const prog = User.progress(m.id);
+        const watchedCount = prog ? prog.watched.length : 0;
+        const statusOf = User.statusOf(m.id);
+        const inWl = User.inList("watchlist", m.id);
+        const inFav = User.inList("favorites", m.id);
+        const desc = (m.description || "").replace(/<[^>]*>/g, "");
+        const chars = (m.characters && m.characters.edges) || [];
+        const rel = (m.relations && m.relations.edges) || [];
+        const recos = (m.recommendations && m.recommendations.nodes) || [];
+
+        UI.app.innerHTML = `
+        <div class="details-hero">
+            <div class="details-banner" style="background-image:url('${m.bannerImage || m.coverImage.extraLarge || m.coverImage.large}')"></div>
+            <div class="details-shade"></div>
+            <div class="details-top">
+                <div class="details-cover"><img src="${m.coverImage.large}" alt="${Utils.esc(Utils.title(m))}"></div>
+                <div class="details-main">
+                    <h1 class="details-title">${Utils.esc(Utils.title(m))}</h1>
+                    <div class="details-alt">${Utils.esc(m.title.romaji || "")}${m.title.native && m.title.native !== (m.title.romaji || "") ? " · " + Utils.esc(m.title.native) : ""}</div>
+                    <div class="details-stats">
+                        ${m.averageScore ? `<div class="stat gold"><b><i class="fas fa-star"></i> ${(m.averageScore/10).toFixed(1)}</b><span>Score</span></div>` : ""}
+                        <div class="stat"><b>${(m.popularity || 0).toLocaleString()}</b><span>Popularity</span></div>
+                        <div class="stat"><b>${(m.favourites || 0).toLocaleString()}</b><span>Favorites</span></div>
+                        ${m.rankings && m.rankings[0] ? `<div class="stat"><b>#${m.rankings[0].rank}</b><span>${Utils.esc(Utils.truncate(m.rankings[0].context, 18))}</span></div>` : ""}
+                        ${m.episodes ? `<div class="stat"><b>${m.episodes}</b><span>Episodes</span></div>` : ""}
+                        ${m.duration ? `<div class="stat"><b>${m.duration}m</b><span>Duration</span></div>` : ""}
+                    </div>
+                    <div class="genre-tags">${(m.genres || []).map(g => `<span class="genre-tag" onclick="Router.go('/anime?genre=${encodeURIComponent(g)}')">${Utils.esc(g)}</span>`).join("")}</div>
+                    <div class="details-actions">
+                        <button class="btn btn-primary" onclick="Router.go('/watch/${m.id}/${(prog && prog.current) || 1}')"><i class="fas fa-play"></i> Watch Now</button>
+                        <button class="btn btn-outline" id="dWatchlist"><i class="fas ${inWl ? "fa-minus" : "fa-plus"}"></i> ${inWl ? "In Watchlist" : "Watchlist"}</button>
+                        <button class="btn btn-outline" id="dFav"><i class="fas ${inFav ? "fa-heart" : "fa-heart far"}"></i> ${inFav ? "Favorited" : "Favorite"}</button>
+                        <div class="seg" id="statusSeg">
+                            ${[["watching","Watching"],["completed","Completed"],["onHold","On Hold"],["dropped","Dropped"],["planToWatch","Plan to Watch"]].map(([v,l]) =>
+                                `<button data-s="${v}" class="${statusOf===v?"active":""}">${l}</button>`).join("")}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="details-body">
+            <div>
+                <section class="panel">
+                    <h3><i class="fas fa-align-left"></i> Synopsis</h3>
+                    <p class="desc-text">${Utils.esc(desc) || "No description available for this title yet."}</p>
+                    ${(m.tags && m.tags.length) ? `<div class="genre-tags" style="margin-top:16px">${m.tags.slice(0,10).map(t => `<span class="genre-tag" style="cursor:default">${Utils.esc(t.name)}</span>`).join("")}</div>` : ""}
+                    ${m.trailer && m.trailer.site === "youtube" ? `
+                    <div style="margin-top:20px"><div class="player-frame" style="border-radius:14px"><iframe src="https://www.youtube.com/embed/${m.trailer.id}" allowfullscreen title="Trailer"></iframe></div></div>` : ""}
+                </section>
+
+                <section class="section" style="margin-top:26px">
+                    <div class="section-head"><h2 class="section-title"><i class="fas fa-list-ol"></i> Episodes ${m.episodes ? `<span style="color:var(--muted);font-size:14px;font-weight:500">(${watchedCount}/${m.episodes} watched)</span>` : ""}</h2></div>
+                    <div class="ep-tools">
+                        <input id="epSearch" placeholder="Search episodes..." style="flex:1;min-width:180px">
+                        <button class="pbar-btn" id="epSort"><i class="fas fa-arrow-down-wide-short"></i> <span>Desc</span></button>
+                        ${prog && prog.watched.length ? `<button class="pbar-btn" id="epReset"><i class="fas fa-eraser"></i> Reset progress</button>` : ""}
+                    </div>
+                    <div class="ep-list" id="epList"></div>
+                </section>
+
+                ${chars.length ? `
+                <section class="section">
+                    <div class="section-head"><h2 class="section-title"><i class="fas fa-users"></i> Characters & Voice Actors</h2></div>
+                    <div class="char-row">${chars.map(c => `
+                        <div class="char-card">
+                            <img loading="lazy" src="${c.node.image.large}" alt="">
+                            <div class="c-name">${Utils.esc(c.node.name.full)}</div>
+                            <div class="c-role">${Utils.esc(c.role)}${c.voiceActors && c.voiceActors[0] ? " · " + Utils.esc(c.voiceActors[0].name.full) : ""}</div>
+                        </div>`).join("")}</div>
+                </section>` : ""}
+
+                ${rel.length ? `
+                <section class="section">
+                    <div class="section-head"><h2 class="section-title"><i class="fas fa-link"></i> Related Anime</h2></div>
+                    <div class="hscroll"><div class="hscroll-track">${rel.map(r => `
+                        <div class="acard" data-id="${r.id}">
+                            <div class="acard-poster" onclick="Router.go('/details/${r.id}')">
+                                <img loading="lazy" src="${r.coverImage.large}" alt="">
+                                <span class="badge format" style="position:absolute;top:8px;left:8px">${Utils.esc(Utils.truncate(r.relation.replace(/_/g," "), 14))}</span>
+                            </div>
+                            <div class="acard-info"><div class="acard-title">${Utils.esc(Utils.title(r))}</div><div class="acard-sub">${Utils.esc(Utils.statusLabel(r.status))}</div></div>
+                        </div>`).join("")}</div></div>
+                </section>` : ""}
+
+                ${recos.length ? `
+                <section class="section">
+                    <div class="section-head"><h2 class="section-title"><i class="fas fa-wand-magic-sparkles"></i> Recommendations</h2></div>
+                    <div class="hscroll"><div class="hscroll-track">${recos.filter(r => r.mediaRecommendation).map(r => UI.card(r.mediaRecommendation)).join("")}</div></div>
+                </section>` : ""}
+            </div>
+
+            <aside>
+                <div class="info-panel" style="margin-bottom:22px">
+                    <h3><i class="fas fa-circle-info"></i> Information</h3>
+                    <div class="info-row"><span>Format</span><b>${Utils.esc(m.format || "Unknown")}</b></div>
+                    <div class="info-row"><span>Status</span><b>${Utils.esc(Utils.statusLabel(m.status))}</b></div>
+                    <div class="info-row"><span>Season</span><b>${Utils.esc(Utils.fmtSeason(m))}</b></div>
+                    <div class="info-row"><span>Episodes</span><b>${m.episodes || "Unknown"}</b></div>
+                    <div class="info-row"><span>Duration</span><b>${m.duration ? m.duration + " min" : "Unknown"}</b></div>
+                    <div class="info-row"><span>Start Date</span><b>${Utils.esc(Utils.fmtDate(m.startDate))}</b></div>
+                    <div class="info-row"><span>End Date</span><b>${Utils.esc(Utils.fmtDate(m.endDate))}</b></div>
+                    <div class="info-row"><span>Studio</span><b>${Utils.esc((m.studios && m.studios.nodes && m.studios.nodes[0] && m.studios.nodes[0].name) || "Unknown")}</b></div>
+                    <div class="info-row"><span>Mean Score</span><b>${m.meanScore ? (m.meanScore/10).toFixed(1) : "—"}</b></div>
+                    <div class="info-row"><span>Source</span><b>—</b></div>
+                </div>
+                ${UI.adSlot("details")}
+            </aside>
+        </div>`;
+
+        // Episode list rendering
+        this._epSortDesc = true;
+        this._renderEpisodes(m, prog);
+        document.getElementById("epSearch").addEventListener("input", Utils.debounce(() => this._renderEpisodes(m, User.progress(m.id)), 200));
+        document.getElementById("epSort").addEventListener("click", () => {
+            this._epSortDesc = !this._epSortDesc;
+            document.querySelector("#epSort span").textContent = this._epSortDesc ? "Desc" : "Asc";
+            this._renderEpisodes(m, User.progress(m.id));
+        });
+        const resetBtn = document.getElementById("epReset");
+        if (resetBtn) resetBtn.addEventListener("click", () => {
+            UI.confirm("Reset progress?", "This will clear all watched episodes for this anime.", () => {
+                const d = StorageManager.get();
+                delete d.episodeProgress[m.id];
+                StorageManager.save();
+                this.details(m.id);
+            });
+        });
+
+        // Action buttons
+        document.getElementById("dWatchlist").addEventListener("click", () => {
+            const added = User.toggle("watchlist", m);
+            UI.toast(added ? "Added to Watchlist" : "Removed from Watchlist", added ? "ok" : "");
+            this.details(m.id);
+        });
+        document.getElementById("dFav").addEventListener("click", () => {
+            const added = User.toggle("favorites", m);
+            UI.toast(added ? "Added to Favorites" : "Removed from Favorites", added ? "ok" : "");
+            this.details(m.id);
+        });
+        document.getElementById("statusSeg").addEventListener("click", e => {
+            const b = e.target.closest("button[data-s]");
+            if (!b) return;
+            const s = b.dataset.s;
+            if (User.statusOf(m.id) === s) {
+                ["watching","completed","onHold","dropped","planToWatch"].forEach(l => User.removeFrom(l, m.id));
+            } else {
+                User.setStatus(s, m);
+            }
+            this.details(m.id);
+        });
+    },
+
+    _renderEpisodes(m, prog) {
+        const listEl = document.getElementById("epList");
+        if (!listEl) return;
+        const q = (document.getElementById("epSearch").value || "").toLowerCase();
+        const total = m.episodes;
+        let items = [];
+        if (total) {
+            for (let i = 1; i <= total; i++) items.push(i);
+        } else {
+            // unknown count: offer a generous range for selection without inventing a "total"
+            const max = Math.max(24, (prog ? Math.max(...prog.watched, prog.current) : 0) + 12);
+            for (let i = 1; i <= max; i++) items.push(i);
+        }
+        if (this._epSortDesc) items.reverse();
+        const watched = prog ? prog.watched : [];
+        const current = prog ? prog.current : 0;
+        const filtered = q ? items.filter(i => String(i).includes(q)) : items;
+        listEl.innerHTML = filtered.map(i => `
+            <div class="ep-item ${i === current ? "current" : ""}" onclick="Router.go('/watch/${m.id}/${i}')">
+                <div class="ep-num">${i}</div>
+                <div class="ep-info">
+                    <div class="ep-title">Episode ${i}</div>
+                    <div class="ep-meta">${watched.includes(i) ? "Watched" : i === current ? "Currently watching" : Utils.esc(Utils.statusLabel(m.status))}</div>
+                </div>
+                <button class="ep-check ${watched.includes(i) ? "done" : ""}" title="${watched.includes(i) ? "Mark unwatched" : "Mark watched"}" onclick="event.stopPropagation();Views.toggleEpWatched(${m.id}, ${i}, ${total || "null"}, '${Utils.esc(String(m.title.english || m.title.romaji || "").replace(/'/g, ""))}', '${m.coverImage.large}')"><i class="fas fa-check"></i></button>
+            </div>`).join("") || `<div class="empty-state" style="padding:36px"><i class="fas fa-search"></i><h3>No episodes match</h3><p>Try a different episode number.</p></div>`;
+    },
+
+    toggleEpWatched(id, ep, total, title, cover) {
+        const prog = User.progress(id);
+        if (prog && prog.watched.includes(ep)) {
+            User.markUnwatched(id, ep);
+            UI.toast("Marked as unwatched");
+        } else {
+            const m = PageActions._mediaCache[id] || { id, title, coverImage: { large: cover } };
+            User.markWatched(id, m, ep, total);
+            UI.toast("Marked as watched", "ok");
+        }
+        const media = PageActions._mediaCache[id];
+        if (media) this._renderEpisodes(media, User.progress(id));
+    },
+
+    /* --- 11. WATCH PAGE (3-server player) --- */
+    watchState: {},
+
+    async watch(id, ep) {
+        UI.app.innerHTML = `<div class="container page">${UI.skelGrid(4)}</div>`;
+        let m;
+        try { m = await AniListAPI.getAnimeDetails(+id); }
+        catch (e) {
+            UI.app.innerHTML = `<div class="container page">${UI.errorState("Could not load this anime for streaming.", "Router.refresh()")}</div>`;
+            return;
+        }
+        PageActions._mediaCache[m.id] = m;
+        const d = StorageManager.get();
+        let epNum = Math.max(1, parseInt(ep, 10) || 1);
+        const total = m.episodes || null;
+        if (total) epNum = Math.min(epNum, total);
+
+        this.watchState = {
+            id: m.id, ep: epNum, total,
+            server: d.profile.preferredServer in STREAMING_SERVERS ? d.profile.preferredServer : CONFIG.DEFAULT_SERVER,
+            lang: d.profile.preferredLanguage || CONFIG.DEFAULT_LANGUAGE
+        };
+
+        UI.app.innerHTML = `
+        <div class="container page" style="max-width:1200px">
+            <div class="player-wrap">
+                <div class="player-frame">
+                    <iframe id="animePlayer" src="" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <div class="player-loading" id="playerLoading"><div class="spin"></div><p>Loading ${Utils.esc(STREAMING_SERVERS[this.watchState.server].name)} stream…</p></div>
+                </div>
+                <div class="player-bar">
+                    <div class="seg" id="serverSeg">
+                        ${Object.entries(STREAMING_SERVERS).map(([k, s]) => `<button data-srv="${k}" class="${k === this.watchState.server ? "active" : ""}">${s.name}</button>`).join("")}
+                    </div>
+                    <div class="seg" id="langSeg">
+                        <button data-lang="sub" class="${this.watchState.lang === "sub" ? "active" : ""}">SUB</button>
+                        <button data-lang="dub" class="${this.watchState.lang === "dub" ? "active" : ""}">DUB</button>
+                    </div>
+                    <span style="flex:1"></span>
+                    <button class="pbar-btn" id="prevEp" ${epNum <= 1 ? "disabled style='opacity:.4;cursor:not-allowed'" : ""}><i class="fas fa-backward-step"></i> Prev</button>
+                    <button class="pbar-btn" id="nextEp" ${total && epNum >= total ? "disabled style='opacity:.4;cursor:not-allowed'" : ""}>Next <i class="fas fa-forward-step"></i></button>
+                    <button class="pbar-btn" id="theaterBtn"><i class="fas fa-tv"></i> Theater</button>
+                    <button class="pbar-btn" id="fsBtn"><i class="fas fa-expand"></i> Fullscreen</button>
+                    <button class="pbar-btn" id="extBtn" title="Open in new tab"><i class="fas fa-arrow-up-right-from-square"></i></button>
+                </div>
+                <div class="player-meta">
+                    <div>
+                        <h2>${Utils.esc(Utils.title(m))}</h2>
+                        <div class="pm-sub2">Episode ${epNum}${total ? " of " + total : ""} · ${Utils.esc(Utils.statusLabel(m.status))} · ${Utils.esc(Utils.fmtSeason(m))}</div>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap">
+                        <button class="btn btn-outline btn-sm" onclick="Router.go('/details/${m.id}')"><i class="fas fa-circle-info"></i> Details</button>
+                        <button class="btn btn-outline btn-sm" id="wMarkBtn"><i class="fas fa-check"></i> <span>Mark Watched</span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="server-note"><i class="fas fa-triangle-exclamation"></i><span>Playback is provided by third-party servers (MegaCloud, ZokoAnime, VidNest) using this anime's AniList ID. If a server fails to load or blocks embedding, switch servers or use the external link. Availability of SUB/DUB depends on the provider.</span></div>
+
+            <div class="details-body" style="grid-template-columns:1fr;max-width:none;padding:26px 0 0">
+                <section class="section">
+                    <div class="section-head"><h2 class="section-title"><i class="fas fa-list-ol"></i> Episodes</h2>
+                    <span class="ep-count" id="epCount"></span></div>
+                    <div class="ep-tools">
+                        <input id="epSearch" placeholder="Jump to episode..." style="flex:1;min-width:180px">
+                        <button class="pbar-btn" id="epSort"><i class="fas fa-arrow-down-wide-short"></i> <span>Desc</span></button>
+                    </div>
+                    <div class="ep-list" id="epList" style="max-height:440px"></div>
+                </section>
+                ${UI.adSlot("player")}
+            </div>
+        </div>`;
+
+        this._loadStream();
+        this._epSortDesc = true;
+        this._renderWatchEpisodes(m);
+
+        document.getElementById("serverSeg").addEventListener("click", e => {
+            const b = e.target.closest("button[data-srv]");
+            if (!b) return;
+            this.watchState.server = b.dataset.srv;
+            d.profile.preferredServer = b.dataset.srv;
+            StorageManager.save();
+            document.querySelectorAll("#serverSeg button").forEach(x => x.classList.toggle("active", x === b));
+            this._loadStream();
+        });
+        document.getElementById("langSeg").addEventListener("click", e => {
+            const b = e.target.closest("button[data-lang]");
+            if (!b) return;
+            this.watchState.lang = b.dataset.lang;
+            d.profile.preferredLanguage = b.dataset.lang;
+            StorageManager.save();
+            document.querySelectorAll("#langSeg button").forEach(x => x.classList.toggle("active", x === b));
+            this._loadStream();
+        });
+        document.getElementById("prevEp").addEventListener("click", () => { if (epNum > 1) Router.go(`/watch/${m.id}/${epNum - 1}`); });
+        document.getElementById("nextEp").addEventListener("click", () => { if (!total || epNum < total) Router.go(`/watch/${m.id}/${epNum + 1}`); });
+        document.getElementById("theaterBtn").addEventListener("click", () => document.body.classList.toggle("theater"));
+        document.getElementById("fsBtn").addEventListener("click", () => {
+            const frame = document.querySelector(".player-frame");
+            if (document.fullscreenElement) document.exitFullscreen();
+            else if (frame.requestFullscreen) frame.requestFullscreen();
+        });
+        document.getElementById("extBtn").addEventListener("click", () => window.open(this._currentStreamUrl, "_blank", "noopener"));
+        const markBtn = document.getElementById("wMarkBtn");
+        const refreshMarkBtn = () => {
+            const p = User.progress(m.id);
+            const done = p && p.watched.includes(epNum);
+            markBtn.querySelector("span").textContent = done ? "Watched ✓" : "Mark Watched";
+        };
+        refreshMarkBtn();
+        markBtn.addEventListener("click", () => {
+            const p = User.progress(m.id);
+            if (p && p.watched.includes(epNum)) { User.markUnwatched(m.id, epNum); UI.toast("Marked unwatched"); }
+            else { User.markWatched(m.id, m, epNum, total); UI.toast("Marked as watched", "ok"); }
+            refreshMarkBtn();
+            this._renderWatchEpisodes(m);
+        });
+        document.getElementById("epSearch").addEventListener("input", Utils.debounce(() => this._renderWatchEpisodes(m), 200));
+        document.getElementById("epSort").addEventListener("click", () => {
+            this._epSortDesc = !this._epSortDesc;
+            document.querySelector("#epSort span").textContent = this._epSortDesc ? "Desc" : "Asc";
+            this._renderWatchEpisodes(m);
+        });
+
+        // Record watching activity (episode-level). Auto-mark respects the setting.
+        const dd = StorageManager.get();
+        if (dd.settings.autoMarkWatched) {
+            User.markWatched(m.id, m, epNum, total);
+        } else {
+            // still track current position + history so Continue Watching works
+            const p = dd.episodeProgress[m.id] || { watched: [] };
+            p.current = epNum;
+            p.title = Utils.title(m); p.cover = m.coverImage.large;
+            if (total) p.total = total;
+            p.updatedAt = Date.now();
+            dd.episodeProgress[m.id] = p;
+            User.pushHistory(m.id, p.title, p.cover, epNum);
+            StorageManager.save();
+        }
+    },
+
+    _currentStreamUrl: "",
+
+    _loadStream() {
+        const { id, ep, server, lang } = this.watchState;
+        const srv = STREAMING_SERVERS[server];
+        const url = srv.buildUrl(id, ep, STREAM_LANGUAGES[lang] || "sub");
+        this._currentStreamUrl = url;
+        const iframe = document.getElementById("animePlayer");
+        const loading = document.getElementById("playerLoading");
+        loading.style.display = "flex";
+        loading.style.opacity = 1;
+        // guard: never trust onload as proof of playable content; it only means the frame responded
+        iframe.onload = () => setTimeout(() => { loading.style.opacity = 0; setTimeout(() => loading.style.display = "none", 420); }, 600);
+        iframe.onerror = () => { loading.querySelector("p").textContent = "Stream failed to load. Try another server."; };
+        iframe.src = url;
+        setTimeout(() => {
+            if (loading.style.display !== "none") {
+                loading.querySelector("p").innerHTML = `Still loading… If nothing plays, the server may be unavailable or block embedding.<br>Try another server or <a href="${url}" target="_blank" rel="noopener" style="color:var(--accent)">open externally</a>.`;
+            }
+        }, 12000);
+    },
+
+    _renderWatchEpisodes(m) {
+        const listEl = document.getElementById("epList");
+        if (!listEl) return;
+        const total = this.watchState.total;
+        const q = (document.getElementById("epSearch").value || "").trim();
+        let items = [];
+        if (total) { for (let i = 1; i <= total; i++) items.push(i); }
+        else {
+            const max = Math.max(24, this.watchState.ep + 12);
+            for (let i = 1; i <= max; i++) items.push(i);
+        }
+        if (q && /^\d+$/.test(q)) { const n = parseInt(q, 10); items = items.filter(i => String(i).startsWith(q)); }
+        if (this._epSortDesc) items.reverse();
+        const prog = User.progress(m.id);
+        const watched = prog ? prog.watched : [];
+        const cur = this.watchState.ep;
+        document.getElementById("epCount").textContent = total ? `${watched.length}/${total} watched` : `${watched.length} watched`;
+        listEl.innerHTML = items.map(i => `
+            <div class="ep-item ${i === cur ? "current" : ""}" onclick="Router.go('/watch/${m.id}/${i}')">
+                <div class="ep-num">${i}</div>
+                <div class="ep-info">
+                    <div class="ep-title">Episode ${i}</div>
+                    <div class="ep-meta">${watched.includes(i) ? "Watched" : i === cur ? "Now playing" : "Not watched"}</div>
+                </div>
+                ${i === cur ? `<i class="fas fa-play" style="color:var(--accent)"></i>` : ""}
+            </div>`).join("");
+    },
+
+    /* --- 16. SEARCH RESULTS PAGE --- */
+    searchState: { q: "", page: 1 },
+
+    async search(q) {
+        this.searchState = { q, page: 1 };
+        UI.app.innerHTML = `
+        <div class="container page">
+            <div class="page-head"><h1 class="page-title"><i class="fas fa-search"></i> Results for "${Utils.esc(q)}"</h1></div>
+            <div id="searchResults">${UI.skelGrid(12)}</div>
+            <div class="pagination" id="searchPages"></div>
+        </div>`;
+        this._loadSearch();
+    },
+    async _loadSearch() {
+        const box = document.getElementById("searchResults");
+        const pages = document.getElementById("searchPages");
+        box.innerHTML = UI.skelGrid(12);
+        try {
+            const page = await AniListAPI.searchAnime(this.searchState.q, this.searchState.page);
+            const media = page.media || [];
+            if (!media.length && this.searchState.page === 1) {
+                box.innerHTML = UI.emptyState("fa-face-frown", "No results found", `We couldn't find anything matching "${this.searchState.q}". Try different keywords.`);
+                pages.innerHTML = "";
+                return;
+            }
+            box.innerHTML = `<div class="anime-grid">${media.map(m => UI.card(m)).join("")}</div>`;
+            const pi = page.pageInfo;
+            let ph = "";
+            if (pi.total > CONFIG.ITEMS_PER_PAGE) {
+                const totalPages = Math.ceil(pi.total / CONFIG.ITEMS_PER_PAGE);
+                const cur = this.searchState.page;
+                ph += `<button class="page-btn" ${cur <= 1 ? "disabled style='opacity:.4'" : ""} data-pg="${cur-1}"><i class="fas fa-chevron-left"></i></button>`;
+                for (let i = Math.max(1, cur - 2); i <= Math.min(totalPages, cur + 2); i++) {
+                    ph += `<button class="page-btn ${i === cur ? "active" : ""}" data-pg="${i}">${i}</button>`;
+                }
+                ph += `<button class="page-btn" ${!pi.hasNextPage ? "disabled style='opacity:.4'" : ""} data-pg="${cur+1}"><i class="fas fa-chevron-right"></i></button>`;
+            }
+            pages.innerHTML = ph;
+            pages.querySelectorAll("[data-pg]").forEach(b => b.addEventListener("click", () => {
+                this.searchState.page = +b.dataset.pg;
+                this._loadSearch();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }));
+        } catch (e) {
+            box.innerHTML = UI.errorState("Search failed. Please try again.", `Views.search('${Utils.esc(this.searchState.q)}')`);
+        }
+    },
+
+    /* --- 17. GENRES --- */
+    async genres() {
+        UI.app.innerHTML = `<div class="container page">
+            <div class="page-head"><h1 class="page-title"><i class="fas fa-layer-group"></i> Browse Genres</h1></div>
+            <div class="genre-grid" id="genreGrid">${Array.from({length:14},()=>'<div class="skel" style="height:104px"></div>').join("")}</div>
+        </div>`;
+        const palette = [["#7C5CFC","#00C8B8"],["#F59E0B","#EF4444"],["#22C55E","#3B82F6"],["#EC4899","#8B5CF6"],["#06B6D4","#6366F1"],["#F97316","#EAB308"]];
+        const icons = ["fa-bolt","fa-route","fa-face-laugh","fa-masks-theater","fa-hat-wizard","fa-ghost","fa-magnifying-glass","fa-heart","fa-rocket","fa-mug-hot","fa-football","fa-wand-magic-sparkles","fa-user-ninja","fa-shield-halved"];
+        try {
+            const genres = await AniListAPI.getGenres();
+            document.getElementById("genreGrid").innerHTML = genres.map((g, i) => {
+                const c = palette[i % palette.length];
+                return `<div class="genre-card" style="--gc1:${c[0]};--gc2:${c[1]}" onclick="Router.go('/anime?genre=${encodeURIComponent(g)}')">
+                    <i class="fas ${icons[i % icons.length]}"></i><b>${Utils.esc(g)}</b></div>`;
+            }).join("");
+        } catch (e) {
+            document.getElementById("genreGrid").innerHTML = UI.errorState("Could not load genres.", "Views.genres()");
+        }
+    },
+
+    /* --- 15. LIBRARY PAGES (watchlist / favorites / statuses) --- */
+    libState: { sort: "added", genre: "" },
+
+    library(which, title, icon) {
+        const d = StorageManager.get();
+        const items = (d[which] || []).slice();
+        UI.app.innerHTML = `
+        <div class="container page">
+            <div class="page-head"><h1 class="page-title"><i class="fas ${icon}"></i> ${Utils.esc(title)} <span style="color:var(--muted);font-size:16px;font-weight:500" id="libCount"></span></h1></div>
+            <div class="lib-tools">
+                <select id="libSort">
+                    <option value="added">Sort: Date Added</option>
+                    <option value="title">Sort: Title (A–Z)</option>
+                </select>
+                <input id="libGenre" placeholder="Filter by genre (optional)" list="genreList2" style="background:var(--elevated);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:13px;color:var(--text);outline:none">
+                <datalist id="genreList2"></datalist>
+            </div>
+            <div id="libGrid"></div>
+        </div>`;
+        AniListAPI.getGenres().then(g => { const dl = document.getElementById("genreList2"); if (dl) dl.innerHTML = g.map(x => `<option value="${Utils.esc(x)}">`).join(""); }).catch(() => {});
+        const render = () => {
+            let list = items.slice();
+            if (this.libState.sort === "title") list.sort((a, b) => a.title.localeCompare(b.title));
+            document.getElementById("libCount").textContent = `(${list.length})`;
+            const grid = document.getElementById("libGrid");
+            if (!list.length) {
+                grid.innerHTML = UI.emptyState("fa-book-open", `Your ${title.toLowerCase()} is empty`, `Browse anime and add them to your ${title.toLowerCase()} to see them here.`, `<a class="btn btn-primary btn-sm" href="#/anime"><i class="fas fa-compass"></i> Discover Anime</a>`);
+                return;
+            }
+            grid.innerHTML = `<div class="anime-grid">${list.map(x => `
+                <div class="acard" data-id="${x.id}">
+                    <div class="acard-poster" onclick="Router.go('/details/${x.id}')">
+                        <img loading="lazy" src="${x.cover}" alt="">
+                        <div class="acard-quick" style="opacity:1;transform:none;background:rgba(9,11,16,.55)">
+                            <button class="quick-btn" title="Watch" onclick="event.stopPropagation();Router.go('/watch/${x.id}/1')"><i class="fas fa-play"></i></button>
+                            <button class="quick-btn" title="Remove" onclick="event.stopPropagation();User.removeFrom('${which}',${x.id});UI.toast('Removed','ok');Views.library('${which}','${title}','${icon}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="acard-info"><div class="acard-title">${Utils.esc(x.title)}</div><div class="acard-sub">Added ${Utils.timeAgo(x.addedAt)}</div></div>
+                </div>`).join("")}</div>`;
+        };
+        document.getElementById("libSort").addEventListener("change", e => { this.libState.sort = e.target.value; render(); });
+        document.getElementById("libGenre").addEventListener("input", Utils.debounce(render, 200));
+        render();
+    },
+
+    watchlist() { this.library("watchlist", "My Watchlist", "fa-bookmark"); },
+    favorites() { this.library("favorites", "My Favorites", "fa-heart"); },
+    watching() { this.library("watching", "Currently Watching", "fa-eye"); },
+    completed() { this.library("completed", "Completed", "fa-circle-check"); },
+    onHold() { this.library("onHold", "On Hold", "fa-pause-circle"); },
+    dropped() { this.library("dropped", "Dropped", "fa-circle-xmark"); },
+    planToWatch() { this.library("planToWatch", "Plan to Watch", "fa-calendar-plus"); },
+
+    /* --- HISTORY / CONTINUE WATCHING PAGE --- */
+    history() {
+        const d = StorageManager.get();
+        const cw = User.continueWatching();
+        UI.app.innerHTML = `
+        <div class="container page" style="max-width:900px">
+            <div class="page-head">
+                <h1 class="page-title"><i class="fas fa-clock-rotate-left"></i> Continue Watching</h1>
+            </div>
+            <div id="cwList">
+            ${cw.length ? cw.map(p => `
+                <div class="hist-item">
+                    <img src="${p.cover || ""}" alt="">
+                    <div class="hist-info"><b>${Utils.esc(p.title || "Unknown")}</b>
+                        <span>Episode ${p.current} · ${p.watched.length} watched${p.total ? " of " + p.total : ""} · ${Utils.timeAgo(p.updatedAt)}</span></div>
+                    <button class="btn btn-primary btn-sm" onclick="Router.go('/watch/${p.id}/${p.current}')"><i class="fas fa-play"></i> Resume</button>
+                    <button class="icon-btn" style="width:38px;height:38px;font-size:13px" title="Remove" onclick="Views.removeProgress(${p.id})"><i class="fas fa-xmark"></i></button>
+                </div>`).join("") :
+                UI.emptyState("fa-tv", "Nothing in progress", "Start watching an episode and it will appear here so you can resume anytime.", `<a class="btn btn-primary btn-sm" href="#/"><i class="fas fa-house"></i> Go Home</a>`)}
+            </div>
+            <div class="page-head" style="margin-top:44px">
+                <h1 class="page-title" style="font-size:24px"><i class="fas fa-history"></i> Watch History</h1>
+                ${d.watchHistory.length ? `<button class="btn btn-danger btn-sm" id="clearHist"><i class="fas fa-trash"></i> Clear History</button>` : ""}
+            </div>
+            <div id="histList">
+            ${d.watchHistory.length ? d.watchHistory.map(h => `
+                <div class="hist-item">
+                    <img src="${h.cover || ""}" alt="">
+                    <div class="hist-info"><b>${Utils.esc(h.title)}</b><span>Episode ${h.episode} · ${Utils.timeAgo(h.time)}</span></div>
+                    <button class="btn btn-outline btn-sm" onclick="Router.go('/watch/${h.id}/${h.episode}')"><i class="fas fa-play"></i> Watch</button>
+                    <button class="icon-btn" style="width:38px;height:38px;font-size:13px" title="Remove" onclick="Views.removeHistory(${h.id}, ${h.episode})"><i class="fas fa-xmark"></i></button>
+                </div>`).join("") :
+                UI.emptyState("fa-hourglass-empty", "No watch history", "Episodes you watch will show up here.")}
+            </div>
+        </div>`;
+        const ch = document.getElementById("clearHist");
+        if (ch) ch.addEventListener("click", () => {
+            UI.confirm("Clear all history?", "This removes your entire watch history. This cannot be undone.", () => {
+                const dd = StorageManager.get();
+                dd.watchHistory = [];
+                StorageManager.save();
+                this.history();
+            }, "Clear All");
+        });
+    },
+    removeProgress(id) {
+        const d = StorageManager.get();
+        delete d.episodeProgress[id];
+        StorageManager.save();
+        this.history();
+    },
+    removeHistory(id, ep) {
+        const d = StorageManager.get();
+        d.watchHistory = d.watchHistory.filter(h => !(h.id === id && h.episode === ep));
+        StorageManager.save();
+        this.history();
+    },
+
+    /* --- 13. PROFILE PAGE --- */
+    profile() {
+        const d = StorageManager.get();
+        const p = d.profile;
+        const grad = ["linear-gradient(135deg,#7C5CFC,#00C8B8)","linear-gradient(135deg,#EC4899,#8B5CF6)","linear-gradient(135deg,#F59E0B,#EF4444)","linear-gradient(135deg,#22C55E,#3B82F6)","linear-gradient(135deg,#06B6D4,#6366F1)","linear-gradient(135deg,#F97316,#EAB308)"];
+        const epsWatched = Object.values(d.episodeProgress).reduce((s, x) => s + x.watched.length, 0);
+        const animesWatched = Object.values(d.episodeProgress).filter(x => x.watched.length > 0).length;
+
+        UI.app.innerHTML = `
+        <div class="container page" style="max-width:960px">
+            <div class="panel" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,rgba(124,92,252,.12),transparent),var(--bg2)">
+                <div class="pm-avatar" style="width:96px;height:96px;font-size:38px;border-radius:24px">
+                    ${p.avatar ? `<img src="${p.avatar}" alt="">` : Utils.esc((p.displayName || p.username || "A").charAt(0).toUpperCase())}
+                </div>
+                <div style="flex:1;min-width:220px">
+                    <h1 style="font-size:26px">${Utils.esc(p.displayName || p.username || "Anime Fan")}</h1>
+                    <div style="color:var(--muted);font-size:13.5px">@${Utils.esc(p.username || "user")} · Member since ${p.memberSince ? new Date(p.memberSince).toLocaleDateString() : "—"}</div>
+                    ${p.bio ? `<p style="margin-top:10px;color:#C9CFDB;font-size:14px">${Utils.esc(p.bio)}</p>` : ""}
+                    ${p.favoriteAnime ? `<p style="margin-top:6px;font-size:13px;color:var(--accent2)"><i class="fas fa-heart"></i> Favorite: ${Utils.esc(p.favoriteAnime)}</p>` : ""}
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                    <button class="btn btn-primary btn-sm" id="editProfile"><i class="fas fa-pen"></i> Edit Profile</button>
+                </div>
+            </div>
+
+            <div class="stats-grid" style="margin-bottom:22px">
+                <div class="stat-card"><i class="fas fa-tv"></i><b>${animesWatched}</b><span>Anime Watched</span></div>
+                <div class="stat-card"><i class="fas fa-list-ol"></i><b>${epsWatched}</b><span>Episodes Watched</span></div>
+                <div class="stat-card"><i class="fas fa-eye"></i><b>${d.watching.length}</b><span>Watching</span></div>
+                <div class="stat-card"><i class="fas fa-circle-check"></i><b>${d.completed.length}</b><span>Completed</span></div>
+                <div class="stat-card"><i class="fas fa-heart"></i><b>${d.favorites.length}</b><span>Favorites</span></div>
+                <div class="stat-card"><i class="fas fa-bookmark"></i><b>${d.watchlist.length}</b><span>Watchlist</span></div>
+            </div>
+
+            <div class="status-tabs" style="margin-bottom:26px">
+                <button class="status-tab" onclick="Router.go('/watching')"><i class="fas fa-eye"></i> Watching (${d.watching.length})</button>
+                <button class="status-tab" onclick="Router.go('/completed')"><i class="fas fa-circle-check"></i> Completed (${d.completed.length})</button>
+                <button class="status-tab" onclick="Router.go('/plan-to-watch')"><i class="fas fa-calendar-plus"></i> Plan to Watch (${d.planToWatch.length})</button>
+                <button class="status-tab" onclick="Router.go('/on-hold')"><i class="fas fa-pause-circle"></i> On Hold (${d.onHold.length})</button>
+                <button class="status-tab" onclick="Router.go('/dropped')"><i class="fas fa-circle-xmark"></i> Dropped (${d.dropped.length})</button>
+                <button class="status-tab" onclick="Router.go('/history')"><i class="fas fa-history"></i> History</button>
+            </div>
+            <p style="color:var(--muted);font-size:13px;margin-top:10px"><i class="fas fa-circle-info"></i> Your profile is stored locally in this browser (LocalStorage). It does not sync across devices and is not a server-side account.</p>
+        </div>`;
+        document.getElementById("editProfile").addEventListener("click", () => this.profileEditor(grad));
+        if (!p.username) this.profileEditor(grad);
+    },
+
+    profileEditor(grad) {
+        const d = StorageManager.get();
+        const p = d.profile;
+        const ov = UI.modal(`
+            <h3>${p.username ? "Edit Profile" : "Create Your Profile"}</h3>
+            <p class="m-sub">Stored locally in your browser — no account or password needed.</p>
+            <div class="form-grid">
+                <div class="form-field"><label>Username *</label><input id="pfUsername" maxlength="24" value="${Utils.esc(p.username)}" placeholder="e.g. otaku_kai"></div>
+                <div class="form-field"><label>Display Name</label><input id="pfDisplay" maxlength="30" value="${Utils.esc(p.displayName)}" placeholder="How you appear"></div>
+                <div class="form-field"><label>Favorite Anime</label><input id="pfFav" maxlength="60" value="${Utils.esc(p.favoriteAnime)}" placeholder="Your all-time favorite"></div>
+                <div class="form-field"><label>Default Server</label><select id="pfServer">
+                    ${Object.entries(STREAMING_SERVERS).map(([k, s]) => `<option value="${k}" ${p.preferredServer === k ? "selected" : ""}>${s.name}</option>`).join("")}
+                </select></div>
+                <div class="form-field"><label>Default Language</label><select id="pfLang">
+                    <option value="sub" ${p.preferredLanguage === "sub" ? "selected" : ""}>SUB</option>
+                    <option value="dub" ${p.preferredLanguage === "dub" ? "selected" : ""}>DUB</option>
+                </select></div>
+            </div>
+            <div class="form-field" style="margin-top:14px"><label>Bio</label><textarea id="pfBio" maxlength="240" placeholder="Tell us about yourself...">${Utils.esc(p.bio)}</textarea></div>
+            <div class="form-field" style="margin-top:14px"><label>Avatar</label>
+                <div class="avatar-grid" id="avatarGrid">
+                    ${grad.map((g, i) => `<div class="avatar-opt ${p.avatar === g ? "sel" : (!p.avatar && i === 0 ? "sel" : "")}" data-av="${g}" style="background:${g}">${Utils.esc((p.displayName || p.username || "A").charAt(0).toUpperCase() || "A")}</div>`).join("")}
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
+                    <label class="btn btn-outline btn-sm" style="cursor:pointer"><i class="fas fa-upload"></i> Upload Image<input type="file" id="pfUpload" accept="image/png,image/jpeg,image/webp" style="display:none"></label>
+                    <small style="color:var(--muted)">PNG/JPEG/WebP, max 1 MB (compressed & stored locally)</small>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline btn-sm" id="pfCancel">Cancel</button>
+                <button class="btn btn-primary btn-sm" id="pfSave"><i class="fas fa-floppy-disk"></i> Save Profile</button>
+            </div>`);
+
+        let chosen = p.avatar && p.avatar.startsWith("data:") ? p.avatar : (p.avatar || grad[0]);
+        ov.querySelector("#avatarGrid").addEventListener("click", e => {
+            const el = e.target.closest(".avatar-opt");
+            if (!el) return;
+            chosen = el.dataset.av;
+            ov.querySelectorAll(".avatar-opt").forEach(x => x.classList.toggle("sel", x === el));
+        });
+        ov.querySelector("#pfUpload").addEventListener("change", e => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) { UI.toast("Only PNG, JPEG or WebP allowed.", "err"); return; }
+            if (file.size > 2 * 1024 * 1024) { UI.toast("Image too large (max 2 MB before compression).", "err"); return; }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement("canvas");
+                    const size = 160;
+                    canvas.width = size; canvas.height = size;
+                    const ctx = canvas.getContext("2d");
+                    const s = Math.min(img.width, img.height);
+                    ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+                    chosen = canvas.toDataURL("image/jpeg", 0.82);
+                    ov.querySelectorAll(".avatar-opt").forEach(x => x.classList.remove("sel"));
+                    UI.toast("Avatar ready — click Save Profile.", "ok");
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        });
+        ov.querySelector("#pfCancel").onclick = () => { UI.closeModal(); if (!StorageManager.get().profile.username) Router.go("/"); };
+        ov.querySelector("#pfSave").onclick = () => {
+            const username = ov.querySelector("#pfUsername").value.trim();
+            if (!username) { UI.toast("Username is required.", "err"); return; }
+            if (!/^[a-zA-Z0-9_\-. ]+$/.test(username)) { UI.toast("Username: letters, numbers, _ - . only.", "err"); return; }
+            const dd = StorageManager.get();
+            dd.profile.username = username;
+            dd.profile.displayName = ov.querySelector("#pfDisplay").value.trim();
+            dd.profile.bio = ov.querySelector("#pfBio").value.trim();
+            dd.profile.favoriteAnime = ov.querySelector("#pfFav").value.trim();
+            dd.profile.preferredServer = ov.querySelector("#pfServer").value;
+            dd.profile.preferredLanguage = ov.querySelector("#pfLang").value;
+            dd.profile.avatar = chosen;
+            if (!dd.profile.memberSince) dd.profile.memberSince = Date.now();
+            StorageManager.save();
+            UI.closeModal();
+            UI.toast("Profile saved!", "ok");
+            App.applyBranding();
+            Router.refresh();
+        };
+    },
+
+    /* --- 18. SETTINGS --- */
+    settings() {
+        const d = StorageManager.get();
+        const s = d.settings;
+        UI.app.innerHTML = `
+        <div class="container page" style="max-width:860px">
+            <div class="page-head"><h1 class="page-title"><i class="fas fa-gear"></i> Settings</h1></div>
+
+            <div class="panel">
+                <h3><i class="fas fa-palette"></i> Appearance</h3>
+                <div class="set-row"><div><div class="sr-label">Dark Theme</div><div class="sr-desc">Switch between dark and light mode.</div></div>
+                    <label class="switch"><input type="checkbox" id="setTheme" ${s.theme === "dark" ? "checked" : ""}><span class="track"></span></label></div>
+                <div class="set-row"><div><div class="sr-label">Accent Color</div><div class="sr-desc">Personalize the interface accent.</div></div>
+                    <select id="setAccent" style="background:var(--elevated);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text)">
+                        <option value="purple" ${s.accent === "purple" ? "selected" : ""}>Purple (Default)</option>
+                        <option value="teal" ${s.accent === "teal" ? "selected" : ""}>Teal</option>
+                        <option value="pink" ${s.accent === "pink" ? "selected" : ""}>Pink</option>
+                        <option value="green" ${s.accent === "green" ? "selected" : ""}>Green</option>
+                    </select></div>
+            </div>
+
+            <div class="panel">
+                <h3><i class="fas fa-play"></i> Playback</h3>
+                <div class="set-row"><div><div class="sr-label">Default Server</div><div class="sr-desc">Preferred streaming server.</div></div>
+                    <select id="setServer" style="background:var(--elevated);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text)">
+                        ${Object.entries(STREAMING_SERVERS).map(([k, v]) => `<option value="${k}" ${d.profile.preferredServer === k ? "selected" : ""}>${v.name}</option>`).join("")}
+                    </select></div>
+                <div class="set-row"><div><div class="sr-label">Default Language</div><div class="sr-desc">SUB or DUB preference.</div></div>
+                    <select id="setLang" style="background:var(--elevated);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text)">
+                        <option value="sub" ${d.profile.preferredLanguage === "sub" ? "selected" : ""}>SUB</option>
+                        <option value="dub" ${d.profile.preferredLanguage === "dub" ? "selected" : ""}>DUB</option>
+                    </select></div>
+                <div class="set-row"><div><div class="sr-label">Auto-mark watched</div><div class="sr-desc">Mark an episode as watched when you open it.</div></div>
+                    <label class="switch"><input type="checkbox" id="setAutoMark" ${s.autoMarkWatched ? "checked" : ""}><span class="track"></span></label></div>
+            </div>
+
+            <div class="panel">
+                <h3><i class="fas fa-shield-halved"></i> Content</h3>
+                <div class="set-row"><div><div class="sr-label">Show adult-rated content</div><div class="sr-desc">Includes 18+ titles in browsing and search.</div></div>
+                    <label class="switch"><input type="checkbox" id="setAdult" ${s.showAdultContent ? "checked" : ""}><span class="track"></span></label></div>
+                <div class="set-row"><div><div class="sr-label">Preferred Format</div><div class="sr-desc">Highlight your favorite format.</div></div>
+                    <select id="setFormat" style="background:var(--elevated);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text)">
+                        ${["any","TV","MOVIE","OVA","ONA","SPECIAL"].map(f => `<option ${s.preferredFormat === f ? "selected" : ""}>${f === "any" ? "Any" : f}</option>`).join("")}
+                    </select></div>
+            </div>
+
+            <div class="panel">
+                <h3><i class="fas fa-database"></i> Data Management</h3>
+                <p style="color:var(--muted);font-size:13px;margin-bottom:16px">All data lives in this browser's LocalStorage — it does not sync between devices. Export a backup before switching browsers or clearing site data.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                    <button class="btn btn-primary btn-sm" id="expData"><i class="fas fa-file-export"></i> Export Data</button>
+                    <label class="btn btn-outline btn-sm" style="cursor:pointer"><i class="fas fa-file-import"></i> Import Data<input type="file" id="impData" accept=".json,application/json" style="display:none"></label>
+                    <button class="btn btn-danger btn-sm" id="resetAll"><i class="fas fa-trash-refresh"></i> Clear All Local Data</button>
+                </div>
+            </div>
+        </div>`;
+
+        const save = () => {
+            const dd = StorageManager.get();
+            dd.settings.theme = document.getElementById("setTheme").checked ? "dark" : "light";
+            dd.settings.accent = document.getElementById("setAccent").value;
+            dd.profile.preferredServer = document.getElementById("setServer").value;
+            dd.profile.preferredLanguage = document.getElementById("setLang").value;
+            dd.settings.autoMarkWatched = document.getElementById("setAutoMark").checked;
+            dd.settings.showAdultContent = document.getElementById("setAdult").checked;
+            dd.settings.preferredFormat = document.getElementById("setFormat").value;
+            StorageManager.save();
+            App.applySettings();
+        };
+        ["setTheme","setAccent","setServer","setLang","setAutoMark","setAdult","setFormat"].forEach(id =>
+            document.getElementById(id).addEventListener("change", () => { save(); UI.toast("Settings saved", "ok"); }));
+
+        document.getElementById("expData").addEventListener("click", () => {
+            const blob = new Blob([StorageManager.exportData()], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "animeverse-backup.json";
+            a.click();
+            URL.revokeObjectURL(a.href);
+            UI.toast("Backup downloaded.", "ok");
+        });
+        document.getElementById("impData").addEventListener("change", e => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                if (StorageManager.importData(reader.result)) {
+                    UI.toast("Data imported successfully.", "ok");
+                    App.applySettings();
+                    App.applyBranding();
+                    Router.refresh();
+                } else UI.toast("Invalid backup file.", "err");
+            };
+            reader.readAsText(file);
+        });
+        document.getElementById("resetAll").addEventListener("click", () => {
+            UI.confirm("Clear ALL local data?", "This permanently deletes your profile, watchlist, favorites, history and settings from this browser.", () => {
+                StorageManager.clearUserData();
+                UI.toast("All local data cleared.", "ok");
+                App.applySettings();
+                App.applyBranding();
+                Router.go("/");
+            }, "Delete Everything");
+        });
+    },
+
+    /* --- 20. INFO PAGES --- */
+    _infoShell(icon, title, inner) {
+        UI.app.innerHTML = `<div class="container page"><div class="info-page panel">
+            <h1><i class="fas ${icon}"></i> ${Utils.esc(title)}</h1>${inner}</div></div>`;
+    },
+    terms() {
+        this._infoShell("fa-file-contract", "Terms of Service", `
+            <p>By using ${Utils.esc(CONFIG.SITE_NAME)}, you agree to the following terms.</p>
+            <h2>1. Service Nature</h2>
+            <p>${Utils.esc(CONFIG.SITE_NAME)} is a static website that aggregates publicly available anime metadata (via the AniList API) and links to third-party streaming providers. We do not host, upload, or store any media files on our servers.</p>
+            <h2>2. Third-Party Services</h2>
+            <p>All playback is handled by external servers. We are not responsible for their availability, content, quality, or policies. Availability of subtitles, dubs, or specific episodes is determined entirely by those providers.</p>
+            <h2>3. External Links</h2>
+            <p>The site may contain links to external websites. We do not endorse and are not responsible for the content or practices of external sites.</p>
+            <h2>4. User Responsibilities</h2>
+            <ul><li>You are responsible for how you use this website and for complying with the laws of your jurisdiction.</li><li>Do not misuse the site or attempt to disrupt its operation.</li></ul>
+            <h2>5. Local Data</h2>
+            <p>Profiles, watchlists and history are stored only in your browser's LocalStorage. Clearing browser data will erase them. We cannot recover lost local data.</p>
+            <h2>6. Copyright</h2>
+            <p>All anime titles, images and metadata belong to their respective owners and licensors. If you are a rights holder, please see our <a href="#/dmca" style="color:var(--accent)">DMCA</a> page.</p>
+            <h2>7. Disclaimer</h2>
+            <p>The service is provided "as is" without warranties of any kind. A disclaimer does not remove any legal obligations that apply to us or to you.</p>`);
+    },
+    dmca() {
+        this._infoShell("fa-scale-balanced", "DMCA", `
+            <p>${Utils.esc(CONFIG.SITE_NAME)} does not host any media files. All video content is streamed from third-party services, and all metadata/images come from the public AniList API.</p>
+            <h2>Copyright Claims</h2>
+            <p>If you believe your copyrighted work is being infringed through content accessible via this site, please submit a notice containing:</p>
+            <ul><li>Identification of the copyrighted work claimed to be infringed.</li><li>The exact URL(s) of the allegedly infringing material.</li><li>Your contact information (name, email).</li><li>A good-faith statement that the use is unauthorized, and a declaration that the information is accurate.</li></ul>
+            ${FOOTER_CONFIG.contactEmail ? `<h2>Contact</h2><p>Copyright inquiries: <a href="mailto:${Utils.esc(FOOTER_CONFIG.contactEmail)}" style="color:var(--accent)">${Utils.esc(FOOTER_CONFIG.contactEmail)}</a></p>` : `<h2>Contact</h2><p>No copyright contact address has been configured yet. The site administrator should set <code>FOOTER_CONFIG.contactEmail</code>.</p>`}
+            <p style="margin-top:14px;color:var(--muted);font-size:13px">Please note: a disclaimer does not automatically remove legal obligations. Valid notices will be reviewed and acted upon where appropriate.</p>`);
+    },
+    guides() {
+        this._infoShell("fa-circle-question", "Guides & Help", `
+            <h2>Searching for Anime</h2><p>Click the search icon in the header, type a title, and press Enter. Use ↑/↓ to navigate suggestions and recent searches appear as chips.</p>
+            <h2>Anime Details</h2><p>Click any poster card to open its details page — synopsis, characters, related anime and recommendations.</p>
+            <h2>Streaming</h2><p>From a details page press <b>Watch Now</b>, or open any episode. The player embeds MegaCloud, ZokoAnime or VidNest using the anime's AniList ID.</p>
+            <h2>Switching Servers & SUB/DUB</h2><p>Use the server tabs (MegaCloud / ZokoAnime / VidNest) and the SUB/DUB toggle in the player bar. Your preference is remembered. If a server is blocked or down, use the external-link button to open it in a new tab.</p>
+            <h2>Your Profile</h2><p>Open the profile icon → My Profile (or the profile page) to set a username, avatar, bio and preferred server/language. Everything is stored locally — no sign-up.</p>
+            <h2>Watchlists & Tracking</h2><p>Add anime to Watchlist or Favorites from any card or details page. Mark episodes as watched with the check button; progress, Continue Watching and History update automatically.</p>
+            <h2>Export / Import</h2><p>In Settings → Data Management you can download a JSON backup of your entire library and restore it on any device.</p>`);
+    },
+    mirrors() {
+        const mirrors = FOOTER_CONFIG.mirrors || [];
+        this._infoShell("fa-server", "Mirrors", `
+            <p>Alternative addresses where ${Utils.esc(CONFIG.SITE_NAME)} may be available. Mirrors are configured by the site administrator.</p>
+            ${mirrors.length ? mirrors.map(u => `<div class="mirror-item"><i class="fas fa-globe"></i><span>${Utils.esc(u)}</span><a class="btn btn-outline btn-sm" href="${Utils.esc(u)}" target="_blank" rel="noopener">Open</a></div>`).join("")
+            : UI.emptyState("fa-server", "No mirrors configured", "The administrator can add mirror URLs in the FOOTER_CONFIG.mirrors array in the site configuration.")}`);
+    },
+    contact() {
+        const socials = Object.entries(SOCIAL_LINKS).filter(([, u]) => u);
+        this._infoShell("fa-envelope", "Contact", `
+            <p>Get in touch with the ${Utils.esc(CONFIG.SITE_NAME)} team.</p>
+            ${FOOTER_CONFIG.contactEmail ? `<h2>Email</h2><p><a href="mailto:${Utils.esc(FOOTER_CONFIG.contactEmail)}" style="color:var(--accent)">${Utils.esc(FOOTER_CONFIG.contactEmail)}</a></p>` : `<p style="color:var(--muted)">No contact email has been configured yet.</p>`}
+            ${socials.length ? `<h2>Social</h2><p>${socials.map(([k, u]) => `<a href="${Utils.esc(u)}" target="_blank" rel="noopener" style="color:var(--accent);margin-right:16px"><i class="fab fa-${k === "x" ? "x-twitter" : k}"></i> ${Utils.esc(Utils.cap(k))}</a>`).join("")}</p>` : ""}`);
+    },
+    request() {
+        const form = FOOTER_CONFIG.requestFormUrl;
+        const email = FOOTER_CONFIG.contactEmail;
+        this._infoShell("fa-paper-plane", "Request Anime", `
+            <p>Can't find an anime? Send us a request and we'll try to add it.</p>
+            ${form ? `<h2>Request Form</h2><p><a class="btn btn-primary btn-sm" href="${Utils.esc(form)}" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Open Request Form</a></p>` : ""}
+            ${email ? `<h2>By Email</h2><p><a href="mailto:${Utils.esc(email)}?subject=Anime%20Request" style="color:var(--accent)">${Utils.esc(email)}</a></p>` : ""}
+            ${!form && !email ? UI.emptyState("fa-inbox", "Request channel not configured", "The administrator should set FOOTER_CONFIG.requestFormUrl or FOOTER_CONFIG.contactEmail.") : ""}
+            <p style="margin-top:16px;color:var(--muted);font-size:13px"><i class="fas fa-circle-info"></i> ${Utils.esc(CONFIG.SITE_NAME)} is a static site without a backend — requests are sent through the external form or email above, not saved to a server here.</p>`);
+    },
+
+};
+
+/* =========================================================
+   16. SEARCH MANAGER (overlay: suggestions + recent)
+========================================================= */
+const SearchManager = {
+    open: false,
+    activeIndex: -1,
+    items: [],
+
+    init() {
+        this.overlay = document.getElementById("searchOverlay");
+        this.input = document.getElementById("globalSearch");
+        this.suggest = document.getElementById("searchSuggest");
+        this.chips = document.getElementById("recentChips");
+
+        document.getElementById("searchBtn").addEventListener("click", () => this.toggle(true));
+        document.getElementById("searchClose").addEventListener("click", () => this.toggle(false));
+        this.overlay.addEventListener("click", e => { if (e.target === this.overlay) this.toggle(false); });
+
+        this.input.addEventListener("input", Utils.debounce(() => this._suggest(), 420));
+        this.input.addEventListener("keydown", e => this._keys(e));
+    },
+
+    toggle(force) {
+        this.open = force !== undefined ? force : !this.open;
+        this.overlay.classList.toggle("open", this.open);
+        document.body.classList.toggle("no-scroll", this.open);
+        if (this.open) {
+            this.input.value = "";
+            this.suggest.innerHTML = "";
+            this._renderChips();
+            setTimeout(() => this.input.focus(), 120);
+        }
+    },
+
+    _renderChips() {
+        const d = StorageManager.get();
+        this.chips.innerHTML = d.recentSearches.length
+            ? d.recentSearches.slice(0, 8).map(q => `<span class="chip" data-q="${Utils.esc(q)}"><i class="fas fa-clock" style="font-size:11px;margin-right:6px"></i>${Utils.esc(q)}</span>`).join("") +
+              `<span class="chip" data-clear="1" style="border-color:rgba(239,68,68,.4);color:#F87171"><i class="fas fa-trash" style="font-size:11px;margin-right:6px"></i>Clear</span>`
+            : "";
+        this.chips.querySelectorAll(".chip[data-q]").forEach(c => c.addEventListener("click", () => { this.toggle(false); Router.go("/search/" + encodeURIComponent(c.dataset.q)); }));
+        const clr = this.chips.querySelector(".chip[data-clear]");
+        if (clr) clr.addEventListener("click", () => { const dd = StorageManager.get(); dd.recentSearches = []; StorageManager.save(); this._renderChips(); });
+    },
+
+    async _suggest() {
+        const q = this.input.value.trim();
+        if (!q) { this.suggest.innerHTML = ""; return; }
+        this.suggest.innerHTML = `<div class="suggest-item"><div class="skel" style="width:42px;height:58px;border-radius:8px"></div><div style="flex:1"><div class="skel skel-line" style="width:50%"></div></div></div>`;
+        try {
+            const page = await AniListAPI.searchAnime(q, 1);
+            this.items = (page.media || []).slice(0, 7);
+            this.activeIndex = -1;
+            this.suggest.innerHTML = this.items.length ? this.items.map((m, i) => `
+                <div class="suggest-item" data-i="${i}" data-id="${m.id}">
+                    <img src="${m.coverImage.large}" alt="">
+                    <div style="flex:1;min-width:0"><div class="s-title">${Utils.esc(Utils.title(m))}</div>
+                    <div class="s-meta">${Utils.esc(Utils.fmtSeason(m))} · ${Utils.esc(Utils.statusLabel(m.status))}${m.averageScore ? " · ★ " + (m.averageScore/10).toFixed(1) : ""}</div></div>
+                    <i class="fas fa-chevron-right" style="color:var(--muted);font-size:11px"></i>
+                </div>`).join("") :
+                `<div class="empty-state" style="padding:26px"><i class="fas fa-face-frown"></i><h3 style="font-size:15px">No matches</h3><p>Press Enter to search anyway.</p></div>`;
+            this.suggest.querySelectorAll(".suggest-item[data-id]").forEach(el => {
+                el.addEventListener("click", () => { this._remember(q); this.toggle(false); Router.go("/details/" + el.dataset.id); });
+            });
+        } catch (e) {
+            this.suggest.innerHTML = `<div class="empty-state" style="padding:26px"><i class="fas fa-plug-circle-xmark"></i><h3 style="font-size:15px">Search unavailable</h3><p>Check your connection and try again.</p></div>`;
+        }
+    },
+
+    _remember(q) {
+        const d = StorageManager.get();
+        d.recentSearches = [q, ...d.recentSearches.filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 10);
+        StorageManager.save();
+    },
+
+    _keys(e) {
+        const items = this.suggest.querySelectorAll(".suggest-item[data-i]");
+        if (e.key === "Escape") { this.toggle(false); return; }
+        if (e.key === "Enter") {
+            const q = this.input.value.trim();
+            if (!q) return;
+            if (this.activeIndex >= 0 && this.items[this.activeIndex]) {
+                this._remember(q);
+                this.toggle(false);
+                Router.go("/details/" + this.items[this.activeIndex].id);
+            } else {
+                this._remember(q);
+                this.toggle(false);
+                Router.go("/search/" + encodeURIComponent(q));
+            }
+            return;
+        }
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            if (!items.length) return;
+            this.activeIndex = e.key === "ArrowDown"
+                ? (this.activeIndex + 1) % items.length
+                : (this.activeIndex - 1 + items.length) % items.length;
+            items.forEach((el, i) => el.classList.toggle("active", i === this.activeIndex));
+            items[this.activeIndex].scrollIntoView({ block: "nearest" });
+        }
+    }
+};
+
+/* =========================================================
+   22. ROUTER (hash-based single-page routing)
+========================================================= */
+const Router = {
+    current: "",
+    routes: {
+        "": () => Views.home(),
+        "anime": (q) => Views.anime(q),
+        "movies": () => Views.movies(),
+        "details/:id": (p) => Views.details(p.id),
+        "watch/:id/:ep": (p) => Views.watch(p.id, p.ep),
+        "search/:q": (p) => Views.search(decodeURIComponent(p.q)),
+        "genres": () => Views.genres(),
+        "watchlist": () => Views.watchlist(),
+        "favorites": () => Views.favorites(),
+        "watching": () => Views.watching(),
+        "completed": () => Views.completed(),
+        "on-hold": () => Views.onHold(),
+        "dropped": () => Views.dropped(),
+        "plan-to-watch": () => Views.planToWatch(),
+        "history": () => Views.history(),
+        "profile": () => Views.profile(),
+        "settings": () => Views.settings(),
+        "terms": () => Views.terms(),
+        "dmca": () => Views.dmca(),
+        "guides": () => Views.guides(),
+        "mirrors": () => Views.mirrors(),
+        "contact": () => Views.contact(),
+        "request": () => Views.request()
+    },
+
+    patterns: [],
+    init() {
+        this.patterns = Object.entries(this.routes).map(([pattern, fn]) => {
+            const keys = [];
+            const rx = new RegExp("^" + pattern.replace(/:[^/]+/g, m => { keys.push(m.slice(1)); return "([^/]+)"; }) + "$");
+            return { pattern, rx, keys, fn };
+        });
+        window.addEventListener("hashchange", () => this.resolve());
+        this.resolve();
+    },
+
+    go(path) {
+        if (("#" + path) === location.hash) this.resolve();
+        else location.hash = "#" + path;
+    },
+    refresh() { this.resolve(); },
+
+    resolve() {
+        const raw = location.hash.replace(/^#/, "");
+        const [pathPart, query] = raw.split("?");
+        const clean = pathPart.replace(/\/+$/, "");
+        UI.closeModal();
+        App.closeMenus();
+        clearInterval(Views.heroTimer);
+        this.current = clean;
+        for (const { rx, keys, fn } of this.patterns) {
+            const m = clean.match(rx);
+            if (m) {
+                const params = {};
+                keys.forEach((k, i) => params[k] = m[i + 1]);
+                if (query) params.query = query;
+                try { fn(params); } catch (e) { console.error(e); }
+                this._highlight(clean);
+                window.scrollTo({ top: 0 });
+                return;
+            }
+        }
+        Views.home();
+    },
+
+    _highlight(path) {
+        const seg = path.split("/")[0];
+        document.querySelectorAll(".drawer-link").forEach(a => {
+            const href = (a.getAttribute("href") || "").replace(/^#/, "").split("/")[0].split("?")[0];
+            a.classList.toggle("active", href === seg || (seg === "" && href === ""));
+        });
+    }
+};
+
+/* =========================================================
+   19. AD MANAGER (Adsterra-ready placeholders)
+========================================================= */
+const AdManager = {
+    // Ads render through UI.adSlot(name). Insert real Adsterra script tags
+    // into AD_CONFIG.banner / native / socialBar / popunder when approved.
+    init() {
+        if (AD_CONFIG.enabled && AD_CONFIG.socialBar) {
+            // Example: load social bar script here after approval
+        }
+    }
+};
+
+/* =========================================================
+   APP — branding, header, drawer, init
+========================================================= */
+const App = {
+    applyBranding() {
+        const logoHtml = BRAND_CONFIG.logoUrl
+            ? `<img class="brand-logo" src="${Utils.esc(BRAND_CONFIG.logoUrl)}" style="width:${BRAND_CONFIG.logoWidth}px;height:${BRAND_CONFIG.logoHeight}px" alt="${Utils.esc(BRAND_CONFIG.name)}" onerror="this.outerHTML='<div class=&quot;brand-fallback&quot;>${Utils.esc(BRAND_CONFIG.fallbackText)}</div>'">`
+            : `<div class="brand-fallback">${Utils.esc(BRAND_CONFIG.fallbackText)}</div>`;
+
+        // Header (center)
+        document.getElementById("headerBrand").innerHTML = `${logoHtml}<span class="brand-name">${Utils.esc(BRAND_CONFIG.name)}</span>`;
+        // Footer (left)
+        document.getElementById("footerBrand").innerHTML = `${logoHtml}<span>${Utils.esc(BRAND_CONFIG.name)}</span>`;
+        // Drawer
+        document.getElementById("drawerLogo").textContent = BRAND_CONFIG.fallbackText;
+        document.getElementById("drawerTitle").textContent = BRAND_CONFIG.name;
+        // Titles
+        document.title = `${BRAND_CONFIG.name} — ${BRAND_CONFIG.tagline}`;
+        // Loader
+        document.getElementById("loaderTitle").textContent = BRAND_CONFIG.name;
+        document.getElementById("loaderTag").textContent = BRAND_CONFIG.tagline;
+        document.getElementById("loaderLogo").textContent = BRAND_CONFIG.fallbackText;
+        // Footer texts
+        document.getElementById("footerDisclaimer").textContent = FOOTER_CONFIG.disclaimer;
+        document.getElementById("footerCopy").innerHTML = `© <b>${Utils.esc(FOOTER_CONFIG.copyrightName)}</b>. All rights reserved. · ${FOOTER_CONFIG.year}`;
+
+        // Social icons (hide if URL empty — never link to random sites)
+        const iconMap = { facebook: "fa-facebook-f", x: "fa-x-twitter", instagram: "fa-instagram", telegram: "fa-telegram", discord: "fa-discord" };
+        document.getElementById("socialRow").innerHTML = Object.entries(SOCIAL_LINKS).map(([k, url]) => url
+            ? `<a class="social-btn" href="${Utils.esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${k}"><i class="fab ${iconMap[k]}"></i></a>`
+            : `<span class="social-btn inactive" title="${k} (not configured)"><i class="fab ${iconMap[k]}"></i></span>`).join("");
+    },
+
+    applySettings() {
+        const s = StorageManager.get().settings;
+        document.body.classList.toggle("light", s.theme === "light");
+        document.body.classList.remove("accent-teal", "accent-pink", "accent-green");
+        if (s.accent && s.accent !== "purple") document.body.classList.add("accent-" + s.accent);
+    },
+
+    buildDrawer() {
+        const links = [
+            ["", "Home", "fa-house"],
+            ["anime", "Anime", "fa-compass"],
+            ["movies", "Movies", "fa-film"],
+            ["anime?sort=trending", "Trending", "fa-fire"],
+            ["anime?sort=popularity", "Popular", "fa-star"],
+            ["anime?status=RELEASING", "Airing", "fa-broadcast-tower"],
+            ["anime?status=NOT_YET_RELEASED", "Upcoming", "fa-calendar-star"],
+            ["genres", "Genres", "fa-layer-group"],
+            ["", "LIBRARY", null],
+            ["watchlist", "Watchlist", "fa-bookmark"],
+            ["favorites", "Favorites", "fa-heart"],
+            ["history", "Continue Watching", "fa-clock-rotate-left"],
+            ["history", "Watch History", "fa-history"],
+            ["", "ACCOUNT", null],
+            ["profile", "My Profile", "fa-user"],
+            ["settings", "Settings", "fa-gear"]
+        ];
+        document.getElementById("drawerNav").innerHTML = links.map(([href, label, icon]) =>
+            icon === null ? `<div class="drawer-section">${label}</div>` :
+            `<a class="drawer-link" href="#/${href}"><i class="fas ${icon}"></i> ${label}</a>`).join("");
+        document.getElementById("drawerNav").addEventListener("click", e => {
+            if (e.target.closest(".drawer-link")) this.closeMenus();
+        });
+    },
+
+    buildProfileMenu() {
+        const d = StorageManager.get();
+        const p = d.profile;
+        const counts = {
+            watchlist: d.watchlist.length, favorites: d.favorites.length,
+            history: d.watchHistory.length
+        };
+        document.getElementById("profileMenu").innerHTML = `
+            <div class="pm-head">
+                <div class="pm-avatar">${p.avatar ? `<img src="${p.avatar}" alt="">` : Utils.esc((p.displayName || p.username || "A").charAt(0).toUpperCase())}</div>
+                <div style="min-width:0"><div class="pm-name">${Utils.esc(p.displayName || p.username || "Guest")}</div><div class="pm-sub">${p.username ? "@" + Utils.esc(p.username) : "Local profile"}</div></div>
+            </div>
+            <a class="pm-link" href="#/profile"><i class="fas fa-user"></i> My Profile</a>
+            <a class="pm-link" href="#/watchlist"><i class="fas fa-bookmark"></i> My Watchlist <span style="margin-left:auto;color:var(--muted);font-size:12px">${counts.watchlist}</span></a>
+            <a class="pm-link" href="#/favorites"><i class="fas fa-heart"></i> Favorites <span style="margin-left:auto;color:var(--muted);font-size:12px">${counts.favorites}</span></a>
+            <a class="pm-link" href="#/history"><i class="fas fa-clock-rotate-left"></i> Continue Watching</a>
+            <a class="pm-link" href="#/history"><i class="fas fa-history"></i> Watch History <span style="margin-left:auto;color:var(--muted);font-size:12px">${counts.history}</span></a>
+            <div class="pm-sep"></div>
+            <a class="pm-link" href="#/settings"><i class="fas fa-gear"></i> Settings</a>
+            <button class="pm-link" id="pmExport"><i class="fas fa-file-export"></i> Export Data</button>
+            <label class="pm-link" style="cursor:pointer"><i class="fas fa-file-import"></i> Import Data<input type="file" id="pmImport" accept=".json,application/json" style="display:none"></label>
+            <div class="pm-sep"></div>
+            <button class="pm-link pm-danger" id="pmReset"><i class="fas fa-trash-refresh"></i> Reset Local Profile</button>`;
+        document.querySelectorAll("#profileMenu a").forEach(a => a.addEventListener("click", () => this.closeMenus()));
+        document.getElementById("pmExport").addEventListener("click", () => {
+            this.closeMenus();
+            const blob = new Blob([StorageManager.exportData()], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "animeverse-backup.json";
+            a.click();
+            URL.revokeObjectURL(a.href);
+            UI.toast("Backup downloaded.", "ok");
+        });
+        document.getElementById("pmImport").addEventListener("change", e => {
+            this.closeMenus();
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                if (StorageManager.importData(reader.result)) { UI.toast("Data imported.", "ok"); this.applySettings(); this.applyBranding(); Router.refresh(); }
+                else UI.toast("Invalid backup file.", "err");
+            };
+            reader.readAsText(file);
+        });
+        document.getElementById("pmReset").addEventListener("click", () => {
+            this.closeMenus();
+            UI.confirm("Reset local profile?", "All local data (profile, lists, history) will be permanently deleted.", () => {
+                StorageManager.clearUserData();
+                this.applySettings(); this.applyBranding();
+                UI.toast("Local profile reset.", "ok");
+                Router.go("/");
+            }, "Reset Everything");
+        });
+    },
+
+    closeMenus() {
+        document.getElementById("drawer").classList.remove("open");
+        document.getElementById("drawerOverlay").classList.remove("open");
+        document.getElementById("menuBtn").classList.remove("active");
+        document.getElementById("profileMenu").classList.remove("open");
+        document.body.classList.remove("no-scroll");
+    },
+
+    initHeader() {
+        const menuBtn = document.getElementById("menuBtn");
+        menuBtn.addEventListener("click", () => {
+            const open = !document.getElementById("drawer").classList.contains("open");
+            document.getElementById("drawer").classList.toggle("open", open);
+            document.getElementById("drawerOverlay").classList.toggle("open", open);
+            menuBtn.classList.toggle("active", open);
+            document.body.classList.toggle("no-scroll", open);
+        });
+        document.getElementById("drawerClose").addEventListener("click", () => this.closeMenus());
+        document.getElementById("drawerOverlay").addEventListener("click", () => this.closeMenus());
+
+        const pm = document.getElementById("profileMenu");
+        document.getElementById("profileBtn").addEventListener("click", e => {
+            e.stopPropagation();
+            this.buildProfileMenu();
+            pm.classList.toggle("open");
+        });
+        document.addEventListener("click", e => {
+            if (!e.target.closest("#profileMenu") && !e.target.closest("#profileBtn")) pm.classList.remove("open");
+        });
+
+        // Profile icon: avatar image if available
+        const d = StorageManager.get();
+        const pBtn = document.getElementById("profileBtn");
+        if (d.profile.avatar) {
+            pBtn.innerHTML = `<img src="${d.profile.avatar}" alt="avatar">`;
+        }
+
+        // Escape closes everything
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") { this.closeMenus(); SearchManager.toggle(false); UI.closeModal(); document.body.classList.remove("theater"); }
+        });
+    },
+
+    init() {
+        UI.init();
+        this.applyBranding();
+        this.applySettings();
+        this.buildDrawer();
+        this.initHeader();
+        SearchManager.init();
+        AdManager.init();
+        Router.init();
+        // first-time experience
+        const d = StorageManager.get();
+        if (!d.profile.username) {
+            setTimeout(() => { Views.profileEditor(["linear-gradient(135deg,#7C5CFC,#00C8B8)","linear-gradient(135deg,#EC4899,#8B5CF6)","linear-gradient(135deg,#F59E0B,#EF4444)","linear-gradient(135deg,#22C55E,#3B82F6)","linear-gradient(135deg,#06B6D4,#6366F1)","linear-gradient(135deg,#F97316,#EAB308)"]); }, 900);
+        }
+        // hide loader
+        setTimeout(() => {
+            const l = document.getElementById("loader");
+            l.classList.add("done");
+            setTimeout(() => l.remove(), 600);
+        }, 1200);
+    }
+};
+
+document.addEventListener("DOMContentLoaded", () => App.init());
+</script>
+</body>
+</html>
